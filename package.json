@@ -22,7 +22,6 @@
         "prepare": "if [ -e .git ]; then lefthook install; fi"
     },
     "dependencies": {
-        "@astrojs/markdown-remark": "7.4.0",
         "astro": "7.5.5"
     },
     "devDependencies": {
