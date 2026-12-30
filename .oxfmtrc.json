@@ -12,6 +12,6 @@
         "public/meizu-m2/**"
     ],
     "astro": {
-        "compressHTML": "none"
+        "compressHTML": "html"
     }
 }
