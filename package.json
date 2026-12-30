@@ -1,24 +1,41 @@
 {
-  "name": "@example/basics",
-  "type": "module",
-  "version": "0.0.1",
-  "private": true,
-  "packageManager": "bun@1.3.14",
-  "scripts": {
-    "lint": "oxlint .",
-    "dev": "astro dev",
-    "start": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview",
-    "astro": "astro",
-    "prepare": "if [ -e .git ]; then lefthook install; fi"
-  },
-  "dependencies": {
-    "astro": "^4.16.19"
-  },
-  "devDependencies": {
-    "@oxlint/plugins": "1.87.0",
-    "oxlint": "1.87.0",
-    "lefthook": "2.2.1"
-  }
+    "name": "@example/basics",
+    "type": "module",
+    "version": "0.0.1",
+    "private": true,
+    "packageManager": "bun@1.3.14",
+    "scripts": {
+        "check": "bun run lint && bun run format:check && bun run lint:css && bun run lint:ci && bun run typecheck && bun run test && bun run build && bun run audit:dependencies",
+        "format": "oxfmt --write .",
+        "format:check": "oxfmt --check .",
+        "lint:css": "stylelint \"public/css/**/*.css\" --max-warnings 0",
+        "lint:ci": "arbitre --strict-exit",
+        "typecheck": "astro sync && tsc --noEmit",
+        "test": "bun test tools/oxlint/anti-slop/dictionary-regression.test.ts",
+        "audit:dependencies": "osv-scanner scan source --lockfile=bun.lock",
+        "lint": "oxlint --deny-warnings .",
+        "dev": "astro dev",
+        "start": "astro dev",
+        "build": "astro build",
+        "preview": "astro preview",
+        "astro": "astro",
+        "prepare": "if [ -e .git ]; then lefthook install; fi"
+    },
+    "dependencies": {
+        "@astrojs/markdown-remark": "7.4.0",
+        "astro": "7.5.5"
+    },
+    "devDependencies": {
+        "@oxlint/plugins": "1.87.0",
+        "lefthook": "2.2.1",
+        "oxfmt": "0.85.0",
+        "oxlint": "1.87.0",
+        "stylelint": "18.3.0",
+        "stylelint-config-recommended": "19.1.0",
+        "typescript": "7.1.2"
+    },
+    "overrides": {
+        "css-what": "8.1.0",
+        "domutils": "4.1.2"
+    }
 }

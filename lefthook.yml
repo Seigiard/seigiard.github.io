@@ -1,16 +1,23 @@
 glob_matcher: doublestar
 
 pre-commit:
-  piped: true
-  jobs:
-    - name: lint
-      glob: '**/*.{ts,tsx,js,jsx,mjs,cjs}'
-      exclude:
-        - 'tools/oxlint/anti-slop/**'
-        - 'public/meizu-m2/shower/**'
-      run: bunx --no-install oxlint --fix --no-error-on-unmatched-pattern {staged_files}
-      stage_fixed: true
-    - name: build
-      glob: '**/*.{astro,ts,tsx,js,jsx,mjs,cjs,css,scss,json}'
-      exclude: 'tools/oxlint/anti-slop/**'
-      run: bun run build
+    piped: true
+    jobs:
+        - name: lint
+          glob: "**/*.{ts,tsx,js,jsx,mjs,cjs}"
+          exclude:
+              - "tools/oxlint/anti-slop/**"
+              - "public/meizu-m2/shower/**"
+          run: bunx --no-install oxlint --deny-warnings --fix --no-error-on-unmatched-pattern {staged_files}
+          stage_fixed: true
+        - name: format
+          glob: "**/*.{astro,ts,tsx,js,jsx,mjs,cjs,css,json,yaml,yml,md,html}"
+          run: bunx --no-install oxfmt --check --no-error-on-unmatched-pattern {staged_files}
+        - name: styles
+          glob: "public/css/**/*.css"
+          run: bunx --no-install stylelint --max-warnings 0 {staged_files}
+
+pre-push:
+    jobs:
+        - name: check
+          run: mise exec -- bun run check

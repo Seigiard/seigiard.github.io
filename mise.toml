@@ -1,0 +1,5 @@
+[tools]
+node = "24.24.0"
+bun = "1.3.14"
+arbitre = "3.2.0"
+osv-scanner = "2.8.1"

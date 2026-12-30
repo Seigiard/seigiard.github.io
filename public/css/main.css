@@ -121,8 +121,7 @@ nav menu li a.return-back::before {
 
 a {
     color: #056ca9;
-    -webkit-text-decoration-skip: ink;
-    text-decoration-skip: ink;
+    text-decoration-skip-ink: auto;
 }
 
 a:hover,
@@ -196,8 +195,7 @@ p > img {
     overflow: hidden;
     padding-bottom: 300%;
     margin-top: 0.5rem;
-    background: url(../img/bureau-school-rating/rating-full-vertical.png) top
-        left no-repeat;
+    background: url(../img/bureau-school-rating/rating-full-vertical.png) top left no-repeat;
     background-size: cover;
 }
 
@@ -363,8 +361,7 @@ img.img-browser {
         padding: 0 0 5rem;
         min-width: 200px;
         max-width: 100%;
-        background: url(../img/bureau-school-rating/rating-full-horizontal.png)
-            top right no-repeat;
+        background: url(../img/bureau-school-rating/rating-full-horizontal.png) top right no-repeat;
         background-size: cover;
     }
 }
@@ -420,7 +417,7 @@ img.img-browser {
 
 .visuallyhidden {
     border: 0;
-    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
     height: 1px;
     margin: -1px;
     overflow: hidden;
@@ -437,7 +434,7 @@ img.img-browser {
 
 .visuallyhidden.focusable:active,
 .visuallyhidden.focusable:focus {
-    clip: auto;
+    clip-path: none;
     height: auto;
     margin: 0;
     overflow: visible;
@@ -500,7 +497,7 @@ img.img-browser {
 
 @media print {
     .avoid-page-break {
-        page-break-inside: avoid;
+        break-inside: avoid-page;
     }
     @page {
         size: A4;
@@ -575,7 +572,7 @@ img.img-browser {
     pre,
     blockquote {
         border: 1px solid #999;
-        page-break-inside: avoid;
+        break-inside: avoid-page;
     }
 
     /*
@@ -589,7 +586,7 @@ img.img-browser {
 
     tr,
     img {
-        page-break-inside: avoid;
+        break-inside: avoid-page;
     }
 
     img {
@@ -605,7 +602,7 @@ img.img-browser {
 
     h2,
     h3 {
-        page-break-after: avoid;
+        break-after: avoid-page;
     }
 
     .mainpage-header__avatar {

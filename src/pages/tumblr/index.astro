@@ -5,7 +5,7 @@ import Layout from '../../layouts/Tumblr.astro';
 const pageTitle = 'Tumblr Post Archive';
 
 const allPosts = (await getCollection('tumblr')).sort((a, b) =>
-    a?.slug?.valueOf().localeCompare(b?.slug?.valueOf())
+    a.id.localeCompare(b.id)
 );
 ---
 
@@ -14,8 +14,8 @@ const allPosts = (await getCollection('tumblr')).sort((a, b) =>
         {
             allPosts.map((post) => (
                 <li>
-                    <a href={`/tumblr/${post?.slug}`}>
-                        {post?.title || post?.slug}
+                    <a href={`/tumblr/${post.id}`}>
+                        {post.id}
                     </a>
                 </li>
             ))

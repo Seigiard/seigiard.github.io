@@ -1,5 +1,5 @@
 ---
-import Header, { Props as HeaderProps } from '../components/Header.astro';
+import Header, { Props as HeaderProps } from "../components/Header.astro";
 
 export interface Props extends HeaderProps {}
 
@@ -7,24 +7,24 @@ const props = Astro.props;
 
 const { title, lang } = props;
 
-const ownerName = lang === 'ru' ? 'Андрей Борисенко' : 'Andrew Borisenko';
+const ownerName = lang === "ru" ? "Андрей Борисенко" : "Andrew Borisenko";
 ---
 
 <!doctype html>
-<html class='no-js' lang='ru'>
+<html class="no-js" lang="ru">
     <head>
         <Header {...props} />
     </head>
     <body>
         <header>
             <nav>
-                <menu
-                    ><li>
-                        <a href='/index.html' class='return-back'>
+                <menu>
+                    <li>
+                        <a href="/index.html" class="return-back">
                             {ownerName}
                         </a>
-                    </li></menu
-                >
+                    </li>
+                </menu>
             </nav>
             <h1>{title}</h1>
         </header>
