@@ -25,17 +25,16 @@ const current = Astro.url.pathname;
         <header class="masthead">
             <a class="brand" href={root}>
                 <svg width="51" height="38" viewBox="0 0 51 38" aria-hidden="true">
-                    <circle cx="26" cy="19" r="17" fill="var(--red)" />
-                    <ellipse
-                        cx="25.5"
-                        cy="19"
-                        rx="26"
-                        ry="7"
+                    <g
+                        transform="rotate(-24 25.5 19)"
+                        fill="none"
                         stroke="currentColor"
                         stroke-width="2.5"
-                        fill="none"
-                        transform="rotate(-24 25.5 19)"
-                    /></svg
+                    >
+                        <path d="M-.5 19a26 7 0 0 1 52 0" />
+                        <circle cx="25.5" cy="19" r="17" fill="var(--red)" stroke="none" />
+                        <path d="M-.5 19a26 7 0 0 0 52 0" />
+                    </g></svg
                 >seigiard
             </a>
             <nav aria-label={en ? "Main" : "Основная"}>

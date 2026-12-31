@@ -1,39 +1,152 @@
 const vertex = `
-attribute vec2 point;
+attribute vec3 positionData;
+attribute vec3 mappingData;
+attribute vec4 frontLeft;
+attribute vec4 sides;
+uniform vec2 turn;
+uniform float wink;
 varying vec2 uv;
+varying float shade;
+varying float beard;
+varying vec4 jawA;
+varying vec4 jawB;
 void main(){
-    gl_Position=vec4(point,0.,1.);
-    uv=vec2(point.x,-point.y)*.5+.5;
+    vec3 point=positionData/32.;
+    vec3 mapping=mappingData/32.;
+    vec3 p=point-vec3(386.,300.,18.);
+    float yaw=turn.x*.105, pitch=turn.y*.057;
+    if(mapping.z>0.5){
+        vec2 corner=(point.xy-vec2(432.,362.))/vec2(29.,24.);
+        p.xy+=vec2(.9,-3.3)*wink*exp(-dot(corner,corner));
+        if(mapping.z>1.5) p.z=-18.;
+        if(mapping.z==1.){
+            float edge=smoothstep(106.,130.,abs(point.x-386.));
+            float temple=smoothstep(185.,230.,point.y)*(1.-smoothstep(325.,370.,point.y));
+            p.z=mix(p.z,max(0.,p.z)*.35-18.,edge*temple);
+        }
+        p.xz=mat2(cos(yaw),-sin(yaw),sin(yaw),cos(yaw))*p.xz;
+        p.yz=mat2(cos(pitch),-sin(pitch),sin(pitch),cos(pitch))*p.yz;
+        p.xy+=turn*vec2(9.,6.);
+    }else{
+        p.x+=turn.x*6.*(1.-smoothstep(382.,510.,point.y));
+    }
+    vec2 screen=p.xy*1.1+vec2(315.,288.);
+    gl_Position=vec4(screen.x/320.-1.,1.-screen.y/290.,-p.z/500.,1.);
+    uv=mapping.xy;
+    jawA=frontLeft;
+    jawB=sides;
+    if(mapping.z>1.5 && point.x>500.) uv.x-=2.2;
+    float chinDistance=length((point.xy-vec2(390.+turn.x*15.,325.+turn.y*8.))/vec2(138.,161.));
+    float dx=point.x-391.-turn.x*15.;
+    float edgeY=483.-.0046*dx*dx-turn.x*dx*.04+turn.y*7.;
+    float contact=exp(-abs(point.y-edgeY)/16.)*(1.-smoothstep(80.,128.,abs(dx)));
+    float shadow=mix(.84,1.,smoothstep(.90,1.26,chinDistance))-.19*contact;
+    shade=mapping.z>0.5?1.02-turn.x*.02:shadow;
+    beard=mapping.z==1. ? smoothstep(270.,332.,point.y):0.;
 }`;
 
 const fragment = `
 precision highp float;
 varying vec2 uv;
+varying float shade;
+varying float beard;
+varying vec4 jawA;
+varying vec4 jawB;
 uniform sampler2D face;
+uniform sampler2D atlas;
+uniform sampler2D eyelid;
+uniform vec2 turn;
 uniform vec2 gaze;
 uniform float wink;
 float bell(vec2 p){return exp(-dot(p,p));}
 vec2 eye(vec2 p, float lid){
-    p.y+=p.x*.065;
-    float mask=bell(p/vec2(23.,6.5));
+    p.y+=p.x*.08;
+    float mask=(1.-smoothstep(8.,26.,abs(p.x)))*(1.-smoothstep(2.,9.,abs(p.y)));
     float lash=bell(p/vec2(29.,13.));
-    float brow=bell((p+vec2(0.,35.))/vec2(40.,12.));
-    return vec2(6.,2.8)*gaze*mask*(1.-lid)
-        +vec2(0.,lid*(lash*(8.-p.y*1.35)-brow*4.)-brow*gaze.y*2.);
+    float brow=bell((p+vec2(0.,29.))/vec2(35.,12.));
+    float cheek=bell((p-vec2(12.,19.))/vec2(34.,16.));
+    return vec2(7.4,2.8)*gaze*mask*(1.-lid)
+        +vec2(0.,lid*(lash*(8.-p.y*1.35)-brow*4.-cheek*2.5)-brow*gaze.y*1.6);
 }
 void main(){
-    vec2 p=uv*600.;
-    float depth=bell((p-vec2(290.,255.))/vec2(139.,180.));
-    float nose=bell((p-vec2(288.,298.))/vec2(40.,59.));
-    p-=gaze*(depth*10.+nose*5.);
-    p-=eye(p-vec2(222.,239.),wink)+eye(p-vec2(351.,229.),0.);
-    gl_FragColor=texture2D(face,p/600.);
+    vec2 p=uv;
+    p-=eye(uv-vec2(319.,250.),0.)+eye(uv-vec2(439.,240.),wink);
+    float gray=dot(texture2D(face,p/750.).rgb,vec3(.30,.59,.11));
+    vec2 local=uv-vec2(440.,243.);
+    if(wink>0. && abs(local.x)<52. && abs(local.y)<23.){
+        vec2 samplePoint=vec2(93.,61.)+mat2(1.54,.20,-.20,1.54)*local;
+        float closed=dot(texture2D(eyelid,samplePoint/vec2(192.,128.)).rgb,vec3(.30,.59,.11));
+        float region=1.-smoothstep(.62,1.,length((local-vec2(4.,0.))/vec2(48.,22.)));
+        float light=mix(.79,.71,smoothstep(-28.,25.,local.x));
+        gray=mix(gray,closed*light,region*smoothstep(.35,.91,wink));
+    }
+    if(beard>0.){
+        vec3 lum=vec3(.30,.59,.11);
+        float chin=dot(texture2D(atlas,jawA.xy).rgb,lum);
+        float cheek=dot(texture2D(atlas,jawA.zw).rgb,lum);
+        float jaw=dot(texture2D(atlas,jawB.xy).rgb,lum);
+        float side=dot(texture2D(atlas,jawB.zw).rgb,lum);
+        float left=1.-smoothstep(292.,342.,p.x);
+        float right=smoothstep(440.,492.,p.x);
+        float bottom=smoothstep(399.,438.,p.y);
+        float lower=smoothstep(336.,405.,p.y);
+        float lit=gray+.065*(1.-smoothstep(.20,.60,gray));
+        float strands=mix(cheek,jaw,.38+.24*lower);
+        lit=mix(lit,strands,left*(.38+.12*turn.x)*(.55+.45*lower));
+        lit=mix(lit,side*.95+.045,right*(.38-.12*turn.x)*(1.-smoothstep(369.,427.,p.y)));
+        lit=mix(lit,chin*1.04+.014,bottom*(.60-.14*turn.y));
+        gray=mix(gray,lit,beard);
+    }
+    vec2 grid=mat2(.866,-.5,.5,.866)*gl_FragCoord.xy/8.;
+    float dotMask=1.-smoothstep(.19,.36,length(fract(grid)-.5));
+    float ink=((gray-.5)*1.24+.56)*shade*(1.-dotMask*.23);
+    gl_FragColor=vec4(vec3(ink),1.);
 }`;
 
-export function animatePortrait(portrait: HTMLElement): void {
+async function loadTextures() {
+    return Promise.all(
+        [
+            ["face", "portrait.webp"],
+            ["atlas", "jaw.webp"],
+            ["eyelid", "lid.jpg"],
+        ].map(async ([name, file]) => {
+            const image = new Image();
+            image.src = "/mesh/" + file;
+            await image.decode();
+
+            return { name, image };
+        }),
+    );
+}
+
+async function loadMesh() {
+    const response = await fetch("/mesh/head.bin");
+
+    if (!response.ok || !response.body) throw new Error("Missing portrait mesh");
+
+    const stream = response.body.pipeThrough(new DecompressionStream("gzip"));
+    const data = await new Response(stream).arrayBuffer();
+    const count = new DataView(data).getUint32(0, true);
+    const vertices = new Int16Array(data, 4, count * 6);
+    const projections = new Uint16Array(data, 4 + vertices.byteLength, count * 8);
+    const indices = new Uint16Array(data, 4 + vertices.byteLength + projections.byteLength);
+
+    for (const [values, stride] of [
+        [vertices, 6],
+        [projections, 8],
+        [indices, 1],
+    ] as const) {
+        for (let i = stride; i < values.length; i++) values[i] += values[i - stride];
+    }
+
+    return { vertices, projections, indices };
+}
+
+export async function animatePortrait(portrait: HTMLElement): Promise<void> {
     const canvas = portrait.querySelector("canvas");
     const head = portrait.querySelector<HTMLElement>(".head");
     const cutout = portrait.querySelector(".cutout");
+    const rings = portrait.querySelectorAll(".ring");
     const dot = portrait.querySelector(".satellite");
     const disc = portrait.querySelector(".disc");
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -41,7 +154,9 @@ export function animatePortrait(portrait: HTMLElement): void {
     if (!canvas || !head || !cutout || !dot || !disc) return;
 
     if (motion.matches) {
-        motion.addEventListener("change", () => animatePortrait(portrait), { once: true });
+        motion.addEventListener("change", () => animatePortrait(portrait).catch(console.error), {
+            once: true,
+        });
 
         return;
     }
@@ -49,7 +164,7 @@ export function animatePortrait(portrait: HTMLElement): void {
     const gl = canvas.getContext("webgl", { preserveDrawingBuffer: true });
     const program = gl?.createProgram();
 
-    if (!gl || !program) return;
+    if (!gl || !program || !("DecompressionStream" in window)) return;
 
     for (const [kind, source] of [
         [gl.VERTEX_SHADER, vertex],
@@ -67,86 +182,155 @@ export function animatePortrait(portrait: HTMLElement): void {
 
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
     gl.useProgram(program);
+
+    const [{ vertices, indices, projections }, textures] = await Promise.all([
+        loadMesh(),
+        loadTextures(),
+    ]);
+
+    gl.enable(gl.DEPTH_TEST);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    const point = gl.getAttribLocation(program, "point");
-    gl.enableVertexAttribArray(point);
-    gl.vertexAttribPointer(point, 2, gl.FLOAT, false, 0, 0);
+    gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.STATIC_DRAW);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, indices, gl.STATIC_DRAW);
+
+    for (const [name, offset] of [
+        ["positionData", 0],
+        ["mappingData", 6],
+    ] as const) {
+        const location = gl.getAttribLocation(program, name);
+        gl.enableVertexAttribArray(location);
+        gl.vertexAttribPointer(location, 3, gl.SHORT, false, 12, offset);
+    }
+
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, projections, gl.STATIC_DRAW);
+
+    for (const [name, offset] of [
+        ["frontLeft", 0],
+        ["sides", 8],
+    ] as const) {
+        const location = gl.getAttribLocation(program, name);
+        gl.enableVertexAttribArray(location);
+        gl.vertexAttribPointer(location, 4, gl.UNSIGNED_SHORT, true, 16, offset);
+    }
+
+    const outline = cutout.getAttribute("points") ?? "";
+    const corners = outline.split(" ").map((pair) => pair.split(",").map(Number));
+    const turn = gl.getUniformLocation(program, "turn");
     const gaze = gl.getUniformLocation(program, "gaze");
     const wink = gl.getUniformLocation(program, "wink");
-    const image = new Image();
 
-    image.onload = () => {
+    for (const [unit, { name, image }] of textures.entries()) {
+        gl.activeTexture(gl.TEXTURE0 + unit);
+        gl.uniform1i(gl.getUniformLocation(program, name), unit);
         gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
+    }
 
-        let x = 0,
-            y = 0,
-            tx = 0,
-            ty = 0,
-            frame = 0,
-            last = 0,
-            click = -1000;
+    canvas.addEventListener("webglcontextlost", () => {
+        head.hidden = false;
+        cutout.setAttribute("points", outline);
+    });
+    let releaseTimer = 0;
 
-        const draw = (now: number) => {
-            const k = 1 - Math.exp(-Math.min(32, now - last) / 88);
-            last = now;
-            x += (tx - x) * k;
-            y += (ty - y) * k;
-            const elapsed = now - click;
-            const lid = elapsed < 340 ? Math.sin((Math.PI * elapsed) / 340) ** 2 : 0;
-            const angle = 2.504 - x * 0.96 + y * 0.32 - lid * 0.3;
-            dot.setAttribute("cx", String(320 + 331 * Math.cos(angle)));
-            dot.setAttribute("cy", String(325 + 89 * Math.sin(angle)));
-            disc.setAttribute("transform", `translate(${-16 * x} ${-12 * y})`);
-            head.style.transform = `translate(${(20 + x * 7) / 6}%, ${(-20 + y * 4) / 6}%)`;
-            cutout.setAttribute("transform", `translate(${23 + x} -22)`);
-            gl.uniform2f(gaze, x, y);
-            gl.uniform1f(wink, lid);
-            gl.drawArrays(gl.TRIANGLES, 0, 3);
-            frame =
-                Math.abs(tx - x) + Math.abs(ty - y) > 0.002 || elapsed < 350
-                    ? requestAnimationFrame(draw)
-                    : 0;
-        };
+    let gx = 0,
+        gy = 0,
+        x = 0,
+        y = 0,
+        tx = 0,
+        ty = 0,
+        frame = 0,
+        last = 0,
+        click = -1000;
 
-        const wake = () => {
-            if (!frame) frame = requestAnimationFrame(draw);
-        };
+    const draw = (now: number) => {
+        if (gl.isContextLost()) return;
 
-        const reset = () => {
-            tx = 0;
-            ty = 0;
-            wake();
-        };
+        head.hidden = true;
+        const k = 1 - Math.exp(-Math.min(40, now - last) / (tx === 0 && ty === 0 ? 295 : 175));
+        last = now;
+        gx += (tx - gx) * (1 - (1 - k) ** 2);
+        gy += (ty - gy) * (1 - (1 - k) ** 2);
+        x += (tx - x) * k;
+        y += (ty - y) * k;
+        const elapsed = now - click;
+        const lid = elapsed < 340 ? Math.sin((Math.PI * elapsed) / 340) ** 2 : 0;
+        const tilt = -22 + x * 2.4 - y * 1.6 + lid * 1.2;
 
-        window.addEventListener("pointermove", (event) => {
-            if (motion.matches) return;
-            const box = portrait.getBoundingClientRect();
+        for (const ring of rings) ring.setAttribute("transform", `rotate(${tilt} 338 305)`);
 
-            if (box.bottom < 0 || box.top > innerHeight) return;
-            tx = Math.tanh((event.clientX - box.left - box.width * 0.47) / (box.width * 0.42));
-            ty = Math.tanh((event.clientY - box.top - box.height * 0.37) / (box.height * 0.52));
-            wake();
+        const angle = 2.686 - x * 0.19 + y * 0.08 - lid * 0.08;
+        dot.setAttribute("cx", String(338 + 355 * Math.cos(angle)));
+        dot.setAttribute("cy", String(305 + 94 * Math.sin(angle)));
+        disc.setAttribute("transform", `translate(${-16 * x} ${-12 * y})`);
+
+        const points = corners.map(([u, v]) => {
+            const weight = Math.max(0, Math.min(1, (475 - v) / 110));
+            const depth = -18 - (u - 315) * x * 0.105;
+
+            return [
+                u + weight * x * (8 - (u - 315) * x * 0.0055),
+                v + weight * y * (6.6 + depth * 0.057),
+            ].join(",");
         });
-        document.documentElement.addEventListener("pointerleave", reset);
-        portrait.addEventListener("click", () => {
-            if (motion.matches) return;
-            click = performance.now();
-            reset();
-        });
-        motion.addEventListener("change", () => {
-            cancelAnimationFrame(frame);
-            frame = 0;
-            x = y = tx = ty = 0;
-            click = -1000;
-            draw(performance.now());
-        });
+
+        cutout.setAttribute("points", points.join(" "));
+        gl.uniform2f(turn, x, y);
+        gl.uniform2f(gaze, gx, gy);
+        gl.uniform1f(wink, lid);
+        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+        gl.drawElements(gl.TRIANGLES, indices.byteLength / 2, gl.UNSIGNED_SHORT, 0);
+        frame =
+            Math.abs(tx - x) + Math.abs(ty - y) > 0.002 || elapsed < 350
+                ? requestAnimationFrame(draw)
+                : 0;
+    };
+
+    const wake = () => {
+        if (!frame) frame = requestAnimationFrame(draw);
+    };
+
+    const reset = () => {
+        window.clearTimeout(releaseTimer);
+        tx = 0;
+        ty = 0;
         wake();
     };
 
-    image.src = "/img/avatar.jpg";
+    const follow = (event: PointerEvent) => {
+        if (motion.matches) return;
+        const box = portrait.getBoundingClientRect();
+
+        if (box.bottom < 0 || box.top > innerHeight) return;
+        tx = Math.tanh((event.clientX - box.left - box.width * 0.47) / (box.width * 0.42));
+        ty = Math.tanh((event.clientY - box.top - box.height * 0.4) / (box.height * 0.52));
+        window.clearTimeout(releaseTimer);
+        releaseTimer = window.setTimeout(reset, 1100);
+        wake();
+    };
+
+    window.addEventListener("pointermove", follow);
+    portrait.addEventListener("pointerdown", follow);
+    portrait.addEventListener("pointercancel", reset);
+    document.documentElement.addEventListener("pointerleave", (event) => {
+        if (event.pointerType !== "touch") reset();
+    });
+    portrait.addEventListener("click", () => {
+        if (motion.matches) return;
+        click = performance.now();
+        wake();
+    });
+    motion.addEventListener("change", () => {
+        window.clearTimeout(releaseTimer);
+        cancelAnimationFrame(frame);
+        frame = 0;
+        gx = gy = x = y = tx = ty = 0;
+        click = -1000;
+        draw(performance.now());
+    });
+    wake();
 }
