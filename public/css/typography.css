@@ -1,7 +1,7 @@
 @font-face {
     font-family: "Onest Variable";
     font-style: normal;
-    font-display: swap;
+    font-display: optional;
     font-weight: 100 900;
     src: url(/fonts/onest-cyrillic-wght-normal.woff2) format("woff2-variations");
     unicode-range:
@@ -12,7 +12,7 @@
 @font-face {
     font-family: "Onest Variable";
     font-style: normal;
-    font-display: swap;
+    font-display: optional;
     font-weight: 100 900;
     src: url(/fonts/onest-latin-ext-wght-normal.woff2) format("woff2-variations");
     unicode-range:
@@ -29,7 +29,7 @@
 @font-face {
     font-family: "Onest Variable";
     font-style: normal;
-    font-display: swap;
+    font-display: optional;
     font-weight: 100 900;
     src: url(/fonts/onest-latin-wght-normal.woff2) format("woff2-variations");
     unicode-range:
@@ -43,11 +43,32 @@
 @font-face {
     font-family: "Onest Variable";
     font-style: normal;
-    font-display: swap;
+    font-display: optional;
     font-weight: 100 900;
     src: url(/fonts/onest-extra-wght-normal.woff2) format("woff2-variations");
     unicode-range: U+2D8-2D9, U+2DB, U+2030;
 }
+
+@font-face {
+    font-family: "Onest Fallback";
+    src: local("Helvetica"), local("Arial");
+    font-weight: 100 549;
+    size-adjust: 104%;
+    ascent-override: 93.27%;
+    descent-override: 29.33%;
+    line-gap-override: 0%;
+}
+
+@font-face {
+    font-family: "Onest Fallback";
+    src: local("Helvetica Bold"), local("Arial Bold");
+    font-weight: 550 900;
+    size-adjust: 97.7%;
+    ascent-override: 99.28%;
+    descent-override: 31.22%;
+    line-gap-override: 0%;
+}
+
 :root {
     --paper: #f8f7f2;
     --ink: #191916;
@@ -62,6 +83,7 @@
     background: var(--paper);
     font:
         450 100%/1.5 "Onest Variable",
+        "Onest Fallback",
         Helvetica,
         Arial,
         sans-serif;
