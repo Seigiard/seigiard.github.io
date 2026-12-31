@@ -371,11 +371,17 @@ summary::marker {
     font-variant-numeric: tabular-nums;
 }
 @media (prefers-reduced-motion: no-preference) {
+    .brand svg {
+        transition: transform 320ms var(--ease-out);
+    }
+    .brand:is(:hover, :focus-visible) svg {
+        transform: rotate(7deg);
+    }
     .disc {
         animation: register 500ms var(--ease-out);
     }
     .orbit {
-        transform-origin: 320px 325px;
+        transform-origin: 338px 305px;
         animation: settle 500ms 100ms var(--ease-out) both;
     }
 }
