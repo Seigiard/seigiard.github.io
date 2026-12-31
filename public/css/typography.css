@@ -1,173 +1,179 @@
-/*! Typebase.less v0.1.0 | MIT License */
-/* Setup */
-html {
-    /* Change default typefaces here */
-    font-family:
-        system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell,
-        "Open Sans", "Helvetica Neue", sans-serif;
-    font-size: 137.5%;
-    -webkit-font-smoothing: antialiased;
+@font-face {
+    font-family: "Onest Variable";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 100 900;
+    src: url(/fonts/onest-cyrillic-wght-normal.woff2) format("woff2-variations");
+    unicode-range:
+        U+D, U+20, U+A0, U+301, U+401-40C, U+40E-44F, U+451-45C, U+45E-45F, U+490-491, U+4B0-4B1,
+        U+2116;
 }
-/* Copy & Lists */
+
+@font-face {
+    font-family: "Onest Variable";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 100 900;
+    src: url(/fonts/onest-latin-ext-wght-normal.woff2) format("woff2-variations");
+    unicode-range:
+        U+D, U+20, U+A0, U+100-130, U+132-151, U+154-17F, U+181, U+186-18A, U+18E-194, U+196-199,
+        U+19D, U+1A0-1A1, U+1A4-1A5, U+1AC-1AD, U+1AF-1B0, U+1B2-1B4, U+1B7, U+1CD-1DD, U+1E6-1E7,
+        U+1F0, U+1F8-1F9, U+218-21B, U+237, U+244-245, U+24C-24D, U+253-254, U+256-257, U+259,
+        U+25B, U+260, U+263, U+268-269, U+272, U+289, U+28B-28C, U+292, U+294, U+2B7, U+2BC, U+2C7,
+        U+2DD, U+300-301, U+303-304, U+306-30C, U+31B, U+323, U+326-329, U+331, U+1E04-1E05,
+        U+1E0C-1E0D, U+1E24-1E25, U+1E32-1E3B, U+1E3E-1E3F, U+1E42-1E47, U+1E56-1E57, U+1E5A-1E5D,
+        U+1E62-1E63, U+1E6C-1E6D, U+1E80-1E85, U+1E90-1E93, U+1E9E, U+1EF2-1EF9, U+20B4, U+20B8,
+        U+20BA, U+20BC-20BD, U+A78B-A78C;
+}
+
+@font-face {
+    font-family: "Onest Variable";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 100 900;
+    src: url(/fonts/onest-latin-wght-normal.woff2) format("woff2-variations");
+    unicode-range:
+        U+D, U+20-7E, U+A0-A3, U+A5, U+A7-AB, U+AE-B4, U+B6-FF, U+131, U+152-153, U+1D5-1D8,
+        U+1DB-1DC, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-309, U+323, U+329, U+1EA0-1EA1,
+        U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2009, U+2013-2014,
+        U+2018-201A, U+201C-201E, U+2022, U+2026, U+202F, U+2039-203A, U+2044, U+20AC, U+2122,
+        U+2191, U+2193, U+2212;
+}
+
+@font-face {
+    font-family: "Onest Variable";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 100 900;
+    src: url(/fonts/onest-extra-wght-normal.woff2) format("woff2-variations");
+    unicode-range: U+2D8-2D9, U+2DB, U+2030;
+}
+:root {
+    --paper: #f8f7f2;
+    --ink: #191916;
+    --muted: #605f59;
+    --red: #ff4023;
+    --link: #be2c14;
+    --rule: #c9c8bf;
+    --space: clamp(3.75rem, 8vw, 8rem);
+    --gutter: clamp(1.25rem, 3vw, 3rem);
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    color: var(--ink);
+    background: var(--paper);
+    font:
+        450 100%/1.5 "Onest Variable",
+        Helvetica,
+        Arial,
+        sans-serif;
+    scrollbar-color: var(--muted) var(--paper);
+}
+
+* {
+    box-sizing: border-box;
+}
+::selection {
+    background: var(--red);
+    color: var(--ink);
+}
+:focus-visible {
+    outline: 3px solid var(--link);
+    outline-offset: 4px;
+}
+[id] {
+    scroll-margin-top: 1.5rem;
+}
+body {
+    margin: auto;
+    width: min(90%, 88rem);
+    font-size: clamp(1rem, 0.9rem + 0.4vw, 1.25rem);
+    overflow-wrap: anywhere;
+}
 p,
-nav {
-    line-height: 1.4;
-    margin-top: 0.75rem;
-    margin-bottom: 0;
-}
 ul,
-ol {
-    margin-top: 1rem;
-    margin-bottom: 1.5rem;
-}
-ul li,
-ol li {
-    margin-top: 0.25rem;
-    line-height: 1.5rem;
-}
-ul ul,
-ol ul,
-ul ol,
-ol ol {
-    margin-top: 0;
-    margin-bottom: 0;
-}
-blockquote {
-    line-height: 1.5rem;
-    margin-top: 1.5rem;
-    margin-bottom: 1.5rem;
-}
-details {
-    margin-top: 1.5rem;
-}
-summary {
-    outline: none;
-    cursor: pointer;
-    text-decoration: underline;
-    font-weight: bold;
-    text-decoration-skip-ink: auto;
-}
-summary:hover {
-    text-decoration: none;
-}
-/* Headings */
+ol,
+dl,
+dd,
+figure,
+blockquote,
 h1,
 h2,
 h3,
-h4,
-h5,
-h6 {
-    /* Change heading typefaces here */
-    font-family: Inter, Roboto, "Helvetica Neue", "Arial Nova", "Nimbus Sans", Arial, sans-serif;
-    font-weight: 600;
-    margin-top: 1.5rem;
-    margin-bottom: 0;
-    line-height: 1.5rem;
+h4 {
+    margin: 0;
+}
+h1,
+h2,
+h3,
+h4 {
+    font-weight: 620;
+    letter-spacing: -0.04em;
+    line-height: 1.04;
 }
 h1 {
-    font-size: 4.242rem;
-    line-height: 4.5rem;
-    margin-top: 3rem;
+    font-size: clamp(2.2rem, 6.7vw, 6rem);
 }
 h2 {
-    font-size: 2.828rem;
-    line-height: 3rem;
-    margin-top: 3rem;
+    font-size: clamp(2rem, 3.8vw, 3.75rem);
 }
 h3 {
-    font-size: 1.414rem;
+    font-size: clamp(1.35rem, 1rem + 0.8vw, 1.9rem);
+    line-height: 1.16;
+    letter-spacing: -0.03em;
 }
-h4 {
-    font-size: 1.2rem;
-    font-weight: 500;
-    margin-bottom: 0.5rem;
+h4,
+dt,
+strong {
+    font-weight: 660;
 }
-h5 {
-    font-size: 1rem;
+ul,
+ol {
+    padding-inline-start: 1.2em;
 }
-h6 {
-    font-size: 0.8rem;
+li + li,
+li ul {
+    margin-top: 0.45em;
 }
-/* Tables */
-table {
-    margin-top: 1.5rem;
-    border-spacing: 0px;
-    border-collapse: collapse;
+li::marker {
+    color: var(--link);
 }
-table td,
-table th {
-    padding: 0;
-    line-height: 33px;
+img,
+video,
+iframe,
+embed,
+object {
+    max-width: 100%;
 }
-/* Code blocks */
+img,
+video {
+    display: block;
+    height: auto;
+}
+a {
+    color: inherit;
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+    text-decoration-color: var(--red);
+}
+a:active,
+summary:active {
+    color: var(--link);
+}
+.arrow {
+    flex: none;
+    width: 1em;
+    height: 1em;
+}
+pre {
+    max-width: 100%;
+    overflow: auto;
+    padding: 1em;
+}
 code {
-    vertical-align: bottom;
+    font-size: 0.88em;
 }
-abbr[title] {
-    text-decoration: none;
-    border-bottom: 1px dotted #666;
-    cursor: help;
-}
-dfn {
-    font-style: inherit;
-}
-dfn[title] {
-    text-decoration: none;
-    border-bottom: 1px dotted #666;
-    cursor: help;
-}
-/* Leading paragraph text */
-.lead {
-    font-size: 1.414rem;
-}
-/* Hug the block above you */
-.hug {
-    margin-top: 0;
-}
-figure {
-    margin: 0;
-    margin-top: 1.5rem;
-    margin-bottom: 1.5rem;
-}
-figcaption {
-    text-align: center;
-    font-size: 80%;
-}
-figure blockquote {
-    margin: 0;
-    margin-left: 1.5rem;
-    font-style: italic;
-    font-family: Palatino, Optima, Georgia, serif;
-}
-figure blockquote + figcaption {
-    margin-left: 1.5rem;
-    text-align: left;
-}
-
-@media only screen and (max-width: 700px) {
-    html {
-        font-size: 110%;
-    }
-    /* Style adjustments for viewports that meet the condition */
-}
-
-@media only screen and (max-width: 520px) {
-    html {
-        font-size: 100%;
-    }
-    h1 {
-        font-size: 2.828rem;
-        line-height: 3rem;
-        margin-top: 3rem;
-    }
-    h2 {
-        font-size: 1.414rem;
-        line-height: 1.5rem;
-    }
-    h3 {
-        font-size: 1rem;
-    }
-    h4 {
-        font-size: 1rem;
+@media (hover: hover) and (pointer: fine) {
+    a:hover,
+    summary:hover {
+        color: var(--link);
     }
 }

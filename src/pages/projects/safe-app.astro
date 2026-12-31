@@ -1,9 +1,16 @@
 ---
 import Layout from "../../layouts/LayoutProject.astro";
+
+const screens = ["Главное меню", "Заправка", "Проверка автомобиля", "Журнал событий"];
 ---
 
 <Layout title="Приложение С-Е-Й-Ф">
-    <img src="/img/safe/device-safe.jpg" alt="Рендер приложения" class="border-bottom" />
+    <img
+        src="/img/cases/safe-app.webp"
+        width="1600"
+        height="754"
+        alt="Меню приложения С-Е-Й-Ф на телефоне"
+    />
     <p>
         В работе грузовых перевозок очень много бумажной работы. Каждая поездка сопровождается
         проверкой машины и грузового прицепа в&nbsp;трёх&nbsp;экземплярах. Работодатели вынуждены
@@ -28,7 +35,13 @@ import Layout from "../../layouts/LayoutProject.astro";
         для&nbsp;оперативного реагирования.
     </p>
 
-    <img src="/img/safe/safe-screens.png" alt="Некоторые экраны приложения" />
+    <figure class="screens">
+        {screens.map((title, index) => (
+            <svg viewBox={`${7 + 492 * index} 20 390 694`} role="img" aria-label={title}>
+                <image href="/img/safe/safe-screens.png" width="1879" height="738" />
+            </svg>
+        ))}
+    </figure>
 
     <h3 style="margin-top: 3rem">Мой вклад</h3>
 
@@ -37,3 +50,24 @@ import Layout from "../../layouts/LayoutProject.astro";
         программирование гибридного веб-приложения на&nbsp;Ангуляре и&nbsp;Кордове.
     </p>
 </Layout>
+
+<style>
+    .screens {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: clamp(0.75rem, 2vw, 2rem);
+    }
+    .screens svg {
+        display: block;
+        width: 100%;
+        overflow: hidden;
+        box-shadow:
+            0 0 0 1px var(--rule),
+            0 5px 12px #1919160a;
+    }
+    @media (max-width: 52rem) {
+        .screens {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+</style>

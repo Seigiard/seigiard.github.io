@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
+import { postDate, postTitle } from '../../components/post-date';
 import Layout from '../../layouts/Tumblr.astro';
 
 export async function getStaticPaths() {
@@ -13,9 +14,16 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 
-const { Content } = await render(entry);
+const { Content, headings } = await render(entry);
+
+const heading = headings.find(item => item.depth === 1)?.text;
+
+const date = postDate(entry.body);
+
+const title = postTitle(heading, date, entry.id);
 ---
 
-<Layout backLink={true} lang='ru'>
+<Layout backLink={true} {title}>
+    {heading !== title && <h1>{title}</h1>}
     <Content />
 </Layout>

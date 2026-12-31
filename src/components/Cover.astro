@@ -1,0 +1,15 @@
+---
+import Portrait from "./Portrait.astro";
+import Arrow from "./Arrow.astro";
+
+const { en = false } = Astro.props;
+---
+
+<div class="cover">
+    <h1>{en ? "Andrew" : "Андрей"}<br />{en ? "Borisenko" : "Борисенко"}<span>.</span></h1>
+    <Portrait />
+    <div class="lead">
+        <p>{en ? "Web developer" : "Веб-разработчик"}</p>
+        <a class="mail" href="mailto:seigiard@gmail.com">seigiard@gmail.com<Arrow /></a>
+    </div>
+</div>

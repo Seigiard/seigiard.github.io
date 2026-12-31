@@ -1,614 +1,567 @@
-/*! HTML5 Boilerplate v5.3.0 | MIT License | https://html5boilerplate.com/ */
-
-/*
- * What follows is the result of much research on cross-browser styling.
- * Credit left inline and big thanks to Nicolas Gallagher, Jonathan Neal,
- * Kroc Camen, and the H5BP dev community and team.
- */
-
-/* ==========================================================================
-   Base styles: opinionated defaults
-   ========================================================================== */
-
-html {
-    color: #222;
+.skip {
+    position: absolute;
+    top: 1rem;
+    background: var(--paper);
+    padding: 0.5rem;
+    z-index: 2;
 }
-
-/*
- * Remove text-shadow in selection highlight:
- * https://twitter.com/miketaylr/status/12228805301
- *
- * These selection rule sets have to be separate.
- * Customize the background color to match your design.
- */
-
-::-moz-selection {
-    background: #b3d4fc;
-    text-shadow: none;
+.skip:not(:focus) {
+    transform: translateY(-200%);
 }
-
-::selection {
-    background: #b3d4fc;
-    text-shadow: none;
-}
-
-/*
- * A better looking default horizontal rule
- */
-
-hr {
-    display: block;
-    height: 1px;
-    border: 0;
-    border-top: 1px solid #ccc;
-    margin: 1em 0;
-    padding: 0;
-}
-
-/*
- * Remove the gap between audio, canvas, iframes,
- * images, videos and the bottom of their containers:
- * https://github.com/h5bp/html5-boilerplate/issues/440
- */
-
-audio,
-canvas,
-iframe,
-img,
-svg,
-video {
-    vertical-align: middle;
-}
-
-/*
- * Remove default fieldset styles.
- */
-
-fieldset {
-    border: 0;
-    margin: 0;
-    padding: 0;
-}
-
-/*
- * Allow only vertical resizing of textareas.
- */
-
-textarea {
-    resize: vertical;
-}
-
-/* ==========================================================================
-   Browser Upgrade Prompt
-   ========================================================================== */
-
-.browserupgrade {
-    margin: 0.2em 0;
-    background: #ccc;
-    color: #000;
-    padding: 0.2em 0;
-}
-
-/* ==========================================================================
-   Author's custom styles
-   ========================================================================== */
-
-body {
-    max-width: 45em;
-    margin: 0 auto 0em;
-    padding: 0 2em 2em;
-}
-
-nav menu {
-    margin: 0;
-    padding: 0;
+.masthead,
+footer,
+.section-head {
     display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+.masthead,
+footer {
+    font-weight: 550;
+    letter-spacing: -0.025em;
+}
+.masthead {
+    border-bottom: 1.5px solid;
+    padding-block: clamp(0.65rem, 1.4vw, 1.6rem);
+    font-size: 1.05rem;
+}
+footer a,
+.masthead a,
+.section-head a,
+.mail,
+.experience,
+.back,
+.years a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    gap: 0.45em;
+    text-decoration: none;
+}
+.brand {
+    font-size: 1.6rem;
+    font-weight: 720;
+    letter-spacing: -0.04em;
+    line-height: 1;
+}
+.masthead nav,
+.languages,
+.years {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+}
+.masthead nav {
+    gap: clamp(1.4rem, 3vw, 3.5rem);
+}
+.languages {
+    gap: 0.45rem;
+    font-size: 0.95rem;
+}
+.languages a {
+    min-width: 1.65rem;
+    justify-content: center;
+}
+.languages span {
+    color: var(--muted);
+}
+[aria-current="page"] {
+    color: var(--link);
+}
+footer {
+    margin-top: var(--space);
+    border-top: 2px solid;
+    padding-block: 2rem 3rem;
+    flex-wrap: wrap;
+}
+.up .arrow {
+    transform: rotate(-45deg);
+}
+.cover {
+    display: grid;
+    grid-template-columns: 61% 39%;
+    grid-template-rows: auto auto;
+    margin-block: clamp(3rem, 5vw, 5.75rem) clamp(2.75rem, 5.3vw, 6rem);
+}
+.cover h1 {
+    align-self: center;
+    font-size: clamp(4rem, 9.8vw, 9.55rem);
+    font-weight: 650;
+    line-height: 0.93;
+    margin-left: -0.045em;
+    letter-spacing: -0.04em;
+}
+.cover :where(h1) span {
+    color: var(--red);
+}
+.portrait {
+    width: 100%;
+    align-self: center;
+    grid-column: 2;
+    grid-row: 1/3;
+    overflow: visible;
+}
+.lead {
+    align-self: end;
+    margin-top: 1.5rem;
+}
+.lead p {
+    font-size: clamp(1.65rem, 2.55vw, 2.65rem);
+    letter-spacing: -0.04em;
+    line-height: 1.2;
+}
+.mail,
+.experience {
+    font-size: clamp(1.05rem, 1.35vw, 1.4rem);
+    letter-spacing: -0.025em;
+    text-decoration: underline;
+    text-decoration-color: var(--red);
+}
+.mail .arrow,
+.experience .arrow,
+.section-head .arrow,
+.back .arrow {
+    color: var(--link);
+}
+.section-head,
+#work,
+.about,
+.timeline,
+.year {
+    min-width: 0;
+}
+.section-head,
+.about,
+.timeline,
+.year {
+    border-top: 2px solid;
+    padding-top: 1.6rem;
+}
+.section-head,
+.timeline h2 {
+    margin-bottom: clamp(1.65rem, 2.7vw, 2.8rem);
+}
+.section-head a {
+    font-weight: 550;
+    white-space: nowrap;
+    letter-spacing: -0.025em;
+}
+.row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gutter);
+}
+figcaption,
+.year small,
+.year time,
+#timestamp,
+.tag {
+    font-size: 0.88em;
+    color: var(--muted);
+}
+.about,
+.timeline,
+.year,
+.timeline section,
+.story {
+    margin-top: var(--space);
+}
+.about,
+.year,
+.timeline section {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    column-gap: 6%;
+}
+.about p:first-child,
+.story > p:first-child {
+    font-size: clamp(1.35rem, 2vw, 2rem);
+    line-height: 1.3;
+    letter-spacing: -0.025em;
+}
+.story > * + *,
+.about div > * + *,
+.timeline section > * + *,
+dd + dt {
+    margin-top: 1em;
+}
+.about h3,
+.story > :is(h2, h3) {
+    margin-top: 2em;
+}
+.timeline section {
+    margin-top: 0;
+    border-top: 1px solid var(--rule);
+    padding-block: 2.1rem 3.75rem;
+}
+.timeline section > * {
+    grid-column: 2;
+}
+.timeline section > header {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+}
+.timeline section > header + * {
+    margin-top: 0;
+}
+.timeline :where(h3) small {
+    display: block;
+    font-size: 1rem;
+    letter-spacing: 0;
+    font-weight: 550;
+    margin-top: 0.85rem;
+    color: var(--link);
+    font-variant-numeric: tabular-nums;
+}
+.timeline .row {
+    grid-template-columns: 1fr;
     gap: 1em;
 }
-nav menu li {
-    list-style: none;
-    display: inline;
-    margin: 0;
-    padding: 0;
+.timeline :where(h4) + ul,
+.row :where(h3) + ul {
+    margin-top: 0.5em;
 }
-nav menu li a.return-back::before {
-    content: "⬅";
-    display: inline-block;
-    padding-right: 0.35rem;
-    /* content: "⏎"; */
-    /* transform: scale(1, -1) translateY(0.05rem); */
+.timeline details {
+    border-block: 1px solid var(--rule);
 }
-
-a {
-    color: #056ca9;
-    text-decoration-skip-ink: auto;
+summary {
+    font-weight: 570;
+    cursor: pointer;
+    padding-block: 1.1em;
 }
-
-a:hover,
-a:active {
-    color: #003fbb;
-    text-decoration: none;
+summary::marker {
+    color: var(--link);
 }
-
-.project-card {
-    color: #222;
-    text-decoration: none;
-    position: relative;
+.page-title {
+    margin: 0.9em 0 0.6em;
+    line-height: 1.02;
 }
-
-.project-card a {
-    color: #056ca9;
-    text-decoration: underline;
+.back {
+    margin-top: 2.5rem;
+    font-size: 1.05rem;
+    font-weight: 550;
 }
-.project-card a:before {
-    content: "";
-    display: block;
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 1;
+.back .arrow {
+    transform: rotate(-135deg);
 }
-.project-card a:hover {
-    color: #003fbb;
-    text-decoration: none;
+.back + .page-title {
+    margin-top: 0.4em;
 }
-
-dt,
-dd {
-    line-height: 1.5rem;
-    margin: 0;
-    padding: 0;
+:where(.page-title) + .story {
+    margin-top: clamp(2rem, 4vw, 4rem);
 }
-
-dt {
-    margin-top: 1.5em;
-    font-weight: bold;
-}
-
-img {
-    margin-top: 1.5em;
-    max-width: 100%;
-    display: block;
-}
-
-p + ul {
-    margin-top: 0;
-}
-
-p > img {
-    display: inline;
-}
-
-.img-left {
-    float: left;
-    margin-right: 1.5em;
-}
-
-.img-right {
-    float: right;
-    margin-left: 1.5em;
-}
-
-.rating-image {
-    overflow: hidden;
-    padding-bottom: 300%;
-    margin-top: 0.5rem;
-    background: url(../img/bureau-school-rating/rating-full-vertical.png) top left no-repeat;
-    background-size: cover;
-}
-
-.row {
+.next {
     display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: flex-start;
-    align-content: flex-start;
-    align-items: stretch;
-    margin: 0 -1.5rem 1.5rem;
-}
-.row-single {
-    flex-wrap: nowrap;
-}
-
-.col-1of2 {
-    flex: 1 1 50%;
-    padding: 0 1.5rem;
-    box-sizing: border-box;
-    min-width: 300px;
-    max-width: 50%;
-}
-
-.col-1of3 {
-    flex: 1 1 33.33%;
-    padding: 0 1.5rem;
-    box-sizing: border-box;
-    min-width: 220px;
-    max-width: 33%;
-}
-.col-2of3 {
-    flex: 1 1 66.6%;
-    box-sizing: border-box;
-    padding: 0 1.5rem;
-    max-width: 66.6%;
-}
-
-.col-1of5 {
-    flex: 0 1 20%;
-    padding: 0 1.5rem;
-    max-width: 20%;
-    box-sizing: border-box;
-}
-.col-2of5 {
-    flex: 0 1 40%;
-    padding: 0 1.5rem;
-    max-width: 40%;
-    box-sizing: border-box;
-}
-.col-3of5 {
-    flex: 0 1 60%;
-    padding: 0 1.5rem;
-    max-width: 60%;
-    box-sizing: border-box;
-}
-.col-4of5 {
-    flex: 0 1 80%;
-    padding: 0 1.5rem;
-    min-width: 250px;
-    max-width: 80%;
-    box-sizing: border-box;
-}
-
-.not-ready {
-    color: #999;
-}
-.not-ready img {
-    filter: grayscale(1);
-}
-
-img.img-browser {
-    border-radius: 0.25rem;
-    border: 1px solid #ddd;
-    border-top-width: 1.5rem;
-    margin-bottom: 1rem;
-}
-
-.border-bottom {
-    border-bottom: 1px solid #ddd;
-}
-
-.mt-0 {
-    margin-top: 0;
-}
-.mb-0 {
-    margin-bottom: 0;
-}
-.mt-1\.5 {
-    margin-top: 1.5rem;
-}
-.my-1\.5 {
-    margin-top: 1.5rem;
-    margin-bottom: 1.5rem;
-}
-
-.mainpage-header {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: nowrap;
-    justify-content: space-between;
-    align-content: flex-start;
     align-items: center;
-    margin-bottom: 1.5rem;
+    text-decoration: none;
+    border-top: 2px solid;
+    padding-top: var(--gutter);
+    margin-top: var(--space);
+    gap: var(--gutter);
+    font-size: 1rem;
 }
-
-.mainpage-header h1 {
-    order: 1;
-    flex: 1 1 auto;
+.next img {
+    width: clamp(4.5rem, 15vw, 12rem);
+    aspect-ratio: 1.6;
+    object-fit: contain;
 }
-
-.mainpage-header__avatar {
-    order: 2;
-    flex: 1 0 20%;
-    margin-top: 1.5em;
-    margin-left: 1em;
+.next strong {
+    display: block;
+    font-size: clamp(1.15rem, 3.2vw, 3rem);
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+    margin-top: 0.25em;
 }
-.mainpage-header__avatar img {
+.next .arrow {
+    margin-left: auto;
+    color: var(--link);
+    font-size: clamp(1.25rem, 3vw, 3rem);
+}
+.story {
+    max-width: 70rem;
+    margin-inline: auto;
+}
+.story > :not(img, figure, .row),
+.story > figure:where(:has(blockquote)) {
+    max-width: 43rem;
+    margin-inline: auto;
+}
+.story > img,
+.story figure,
+.story > p:has(> img:only-child) {
+    margin: 3rem auto;
+    max-width: 100%;
+}
+.story img {
+    margin-inline: auto;
+}
+.story .img-browser {
+    box-shadow:
+        0 0 0 1px var(--rule),
+        0 6px 20px #1919160a;
+}
+.story h2 {
+    font-size: clamp(1.75rem, 3vw, 2.75rem);
+}
+.story blockquote {
+    font-size: 1.4em;
+    font-weight: 550;
+    letter-spacing: -0.03em;
+}
+.story figcaption {
+    margin-top: 0.6em;
+    text-align: center;
+}
+.story .row {
+    margin-top: 2rem;
+}
+.row ul + h3 {
+    margin-top: 1.25rem;
+}
+.post {
     margin-top: 0;
-    border-radius: 50%;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+    max-width: 48rem;
 }
-
-@media only screen and (max-width: 960px) {
-    .row-single {
-        flex-wrap: wrap;
-    }
-    .col-1of3 {
-        flex: 1 1 33.33%;
-        min-width: 250px;
-        max-width: 33%;
-    }
-
-    .col-4of5 {
-        max-width: 100%;
-        display: block;
-        flex: none;
-        box-sizing: border-box;
-    }
-    .col-1of5 {
-        max-width: 100%;
-        display: block;
-        flex: none;
-        box-sizing: border-box;
-        width: 100%;
-    }
-    .col-1of5.project-rating a {
-        display: block;
-        position: relative;
-        padding-bottom: 2rem;
-    }
-    .col-1of5.project-rating a h3 {
-        position: absolute;
-        margin-top: 0;
-        bottom: 0;
-        left: 0;
-        background: #fff;
-    }
-    .col-1of5.project-rating a .rating-image {
-        flex: none;
-        padding: 0 0 5rem;
-        min-width: 200px;
-        max-width: 100%;
-        background: url(../img/bureau-school-rating/rating-full-horizontal.png) top right no-repeat;
-        background-size: cover;
-    }
-}
-
-@media only screen and (max-width: 600px) {
-    .mainpage-header {
-        flex-wrap: wrap;
-    }
-    .mainpage-header h1 {
-        margin-top: 0rem;
-        text-shadow: 1px -1px 0px #fff;
-    }
-    .mainpage-header__avatar {
-        order: 1;
-        flex: 0 0 100%;
-        text-align: right;
-    }
-    .mainpage-header__avatar img {
-        width: 35%;
-        display: inline-block;
-        margin-bottom: -15%;
-    }
-}
-
-@media only screen and (max-width: 400px) {
-    .mainpage-header__avatar {
-        order: 1;
-        flex: 0 0 100%;
-        text-align: left;
-    }
-    .mainpage-header__avatar img {
-        width: 35%;
-        margin-bottom: 1.5rem;
-    }
-}
-
-/* ==========================================================================
-   Helper classes
-   ========================================================================== */
-
-/*
- * Hide visually and from screen readers
- */
-
-.hidden {
-    display: none !important;
-}
-
-/*
- * Hide only visually, but have it available for screen readers:
- * http://snook.ca/archives/html_and_css/hiding-content-for-accessibility
- */
-
-.visuallyhidden {
-    border: 0;
-    clip-path: inset(50%);
-    height: 1px;
-    margin: -1px;
-    overflow: hidden;
-    padding: 0;
-    position: absolute;
-    width: 1px;
-}
-
-/*
- * Extends the .visuallyhidden class to allow the element
- * to be focusable when navigated to via the keyboard:
- * https://www.drupal.org/node/897638
- */
-
-.visuallyhidden.focusable:active,
-.visuallyhidden.focusable:focus {
-    clip-path: none;
-    height: auto;
-    margin: 0;
-    overflow: visible;
-    position: static;
-    width: auto;
-}
-
-/*
- * Hide visually and from screen readers, but maintain layout
- */
-
-.invisible {
-    visibility: hidden;
-}
-
-/*
- * Clearfix: contain floats
- *
- * For modern browsers
- * 1. The space content is one way to avoid an Opera bug when the
- *    `contenteditable` attribute is included anywhere else in the document.
- *    Otherwise it causes space to appear at the top and bottom of elements
- *    that receive the `clearfix` class.
- * 2. The use of `table` rather than `block` is only necessary if using
- *    `:before` to contain the top-margins of child elements.
- */
-
-.clearfix:before,
-.clearfix:after {
-    content: " "; /* 1 */
-    display: table; /* 2 */
-}
-
-.clearfix:after {
-    clear: both;
-}
-
-/* ==========================================================================
-   EXAMPLE Media Queries for Responsive Design.
-   These examples override the primary ('mobile first') styles.
-   Modify as content requires.
-   ========================================================================== */
-
-@media print,
-    (-webkit-min-device-pixel-ratio: 1.25),
-    (min-resolution: 1.25dppx),
-    (min-resolution: 120dpi) {
-    /* Style adjustments for high resolution devices */
-}
-
-/* ==========================================================================
-   Print styles.
-   Inlined to avoid the additional HTTP request:
-   http://www.phpied.com/delay-loading-your-print-css/
-   ========================================================================== */
-.inline-print-only {
+.post h1:where(:empty, [id^="vyskytla-sa-chyba"]) {
     display: none;
-    margin-right: 1rem;
 }
-
-@media print {
-    .avoid-page-break {
-        break-inside: avoid-page;
+.post h1 {
+    font-size: clamp(2rem, 4.6vw, 4rem);
+    margin-block: 0.65em;
+}
+.post :is(table, iframe) {
+    max-width: 100%;
+}
+.post table {
+    display: block;
+    overflow: auto;
+}
+.years {
+    gap: 0.4rem 1.5rem;
+    border-top: 1px solid var(--rule);
+    padding-top: 1rem;
+}
+.year {
+    margin-top: 3rem;
+    grid-template-columns: 1fr 4fr;
+}
+.year h2 {
+    color: var(--link);
+}
+.year ul {
+    padding: 0;
+    list-style: none;
+}
+.year li {
+    border-bottom: 1px solid var(--rule);
+    margin: 0;
+}
+.year a {
+    text-decoration: none;
+    display: grid;
+    grid-template-columns: 4em 1fr auto;
+    align-items: baseline;
+    gap: 1rem;
+    padding-block: 1rem;
+}
+.year time,
+.year small,
+.years {
+    font-variant-numeric: tabular-nums;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .disc {
+        animation: register 500ms var(--ease-out);
     }
-    @page {
-        size: A4;
-        margin: 0.8cm 1.5cm;
+    .orbit {
+        transform-origin: 320px 325px;
+        animation: settle 500ms 100ms var(--ease-out) both;
     }
-
-    *,
-    *:before,
-    *:after,
-    *:first-letter,
-    *:first-line {
-        background: transparent !important;
-        color: #000 !important; /* Black prints faster:
-                                   http://www.sanbeiji.com/archives/953 */
-        box-shadow: none !important;
-        text-shadow: none !important;
+}
+@keyframes register {
+    from {
+        transform: translate(12px, -12px);
+        opacity: 0.75;
     }
-
-    html {
-        font-size: 80%;
+}
+@keyframes settle {
+    from {
+        transform: rotate(8deg);
     }
-
-    body {
-        max-width: 100%;
-        margin: 0;
-    }
-
-    .inline-print-only {
-        display: inline;
-    }
-
-    a,
-    a:visited {
+}
+@media (hover: hover) and (pointer: fine) {
+    .year a:hover span,
+    .masthead nav a:hover {
         text-decoration: underline;
     }
-
-    /* a[href]:after {
-        content: " (" attr(href) ")";
-    } */
-    abbr[title] {
-        border-bottom: none;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .mail .arrow,
+    .experience .arrow,
+    .section-head .arrow {
+        transition: transform 200ms var(--ease-out);
     }
-    abbr[title]:after {
-        content: " (" attr(title) ")";
+    :is(.mail, .experience, .section-head a):hover .arrow {
+        transform: translate(2px, -2px);
     }
-
-    /*
-     * Don't show links that are fragment identifiers,
-     * or use the `javascript:` pseudo protocol
-     */
-
-    a[href^="#"]:after,
-    a[href^="javascript:"]:after {
-        content: "";
+}
+@media (max-width: 55rem) {
+    .about,
+    .timeline section {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
     }
-
-    h1 {
-        font-size: 3.242rem;
-        line-height: 4.5rem;
-        margin-top: 3rem;
+    .cover h1 {
+        font-size: clamp(3.75rem, 9.7vw, 5.5rem);
     }
-    h2 {
-        font-size: 2.428rem;
-        line-height: 3rem;
-        margin-top: 3rem;
+    .lead p {
+        font-size: 1.5rem;
     }
-
-    details:not([open]) {
+}
+@media (max-width: 43rem) {
+    .masthead {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 0.2rem;
+        padding-block: 0.65rem 0.3rem;
+    }
+    .masthead nav {
+        grid-row: 2;
+        grid-column: 1/-1;
+        justify-content: space-between;
+        font-size: 1rem;
+        gap: 0.5rem;
+    }
+    .languages {
+        grid-area: 1/2;
+    }
+    .brand {
+        font-size: 1.35rem;
+    }
+    .brand svg {
+        width: 2.55rem;
+    }
+    .cover {
+        grid-template-columns: minmax(0, 1fr) 42%;
+        row-gap: 1.65rem;
+        margin-block: 2rem;
+    }
+    .cover h1 {
+        grid-column: 1/-1;
+        font-size: clamp(2.5rem, 15.7vw, 6.8rem);
+    }
+    .portrait {
+        grid-row: 2;
+    }
+    .lead {
+        grid-area: 2/1;
+        margin: 0;
+        align-self: center;
+    }
+    .lead p {
+        font-size: clamp(1rem, 4.7vw, 1.6rem);
+    }
+    .lead .mail {
+        font-size: clamp(0.8rem, 3.55vw, 1.05rem);
+    }
+    .section-head,
+    .about,
+    .timeline,
+    .year {
+        padding-top: 1.2rem;
+    }
+    .section-head {
+        flex-wrap: wrap;
+        gap: 0.3rem;
+        margin-bottom: 1rem;
+    }
+    .section-head h2 {
+        font-size: clamp(1.35rem, 5.6vw, 2rem);
+    }
+    .section-head a {
+        font-size: 0.875rem;
+    }
+    .row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .about,
+    .timeline section,
+    .year {
+        display: block;
+    }
+    .about h2,
+    .timeline section > header,
+    .year h2 {
+        margin-bottom: 1.25rem;
+    }
+    .timeline section {
+        padding-block: 1.65rem 2.5rem;
+    }
+    .year a {
+        grid-template-columns: 3em 1fr;
+        gap: 0.25rem 0.75rem;
+    }
+    .year small {
+        grid-column: 2;
+        font-size: 0.75rem;
+    }
+    .story > img,
+    .story figure,
+    .story > p:has(> img:only-child) {
+        margin-block: 2rem;
+    }
+    .back {
+        margin-top: 1.5rem;
+    }
+    .page-title {
+        font-size: clamp(1.7rem, 8.4vw, 3.5rem);
+    }
+    footer {
+        padding-block: 1rem;
+        gap: 0.5rem;
+        font-size: 0.9rem;
+    }
+}
+html:lang(en) .back[hreflang="ru"]::after,
+html:lang(en) :is(.masthead nav, .section-head) a[hreflang="ru"]::after,
+html:lang(en) :is(.catalogue a, .next)[hreflang="ru"] :is(h3, strong)::after,
+html:lang(ru) :is(.catalogue a, .next)[hreflang="en"] :is(h3, strong)::after {
+    content: "RU";
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0;
+    vertical-align: middle;
+    margin-inline-start: 0.4em;
+}
+html:lang(ru) :is(.catalogue a, .next)[hreflang="en"] :is(h3, strong)::after {
+    content: "EN";
+}
+@media print {
+    .masthead,
+    .skip,
+    .up,
+    .portrait,
+    #work.sample {
         display: none;
     }
-
-    pre,
-    blockquote {
-        border: 1px solid #999;
-        break-inside: avoid-page;
+    body {
+        width: 100%;
+        font-size: 11pt;
     }
-
-    /*
-     * Printing Tables:
-     * http://css-discuss.incutio.com/wiki/Printing_Tables
-     */
-
-    thead {
-        display: table-header-group;
+    .cover,
+    .timeline section,
+    .about {
+        display: block;
     }
-
-    tr,
-    img {
-        break-inside: avoid-page;
+    .cover h1 {
+        font-size: 36pt;
     }
-
-    img {
-        max-width: 100% !important;
+    .timeline section {
+        break-inside: avoid;
     }
-
-    p,
-    h2,
-    h3 {
-        orphans: 3;
-        widows: 3;
-    }
-
-    h2,
-    h3 {
-        break-after: avoid-page;
-    }
-
-    .mainpage-header__avatar {
-        flex: 0 0 25%;
-    }
-    .contacts a {
-        text-decoration: none;
+    .timeline,
+    .about,
+    .cover {
+        margin-block: 1.5rem;
     }
 }

@@ -1,33 +1,35 @@
 ---
-import Header, { Props as HeaderProps } from "../components/Header.astro";
+import { projects } from "../components/projects";
+import Layout from "./Layout.astro";
+import Arrow from "../components/Arrow.astro";
 
-export interface Props extends HeaderProps {}
+interface Props {
+    title: string;
+    lang?: "ru" | "en";
+}
 
-const props = Astro.props;
+const { title, lang = "ru" } = Astro.props;
 
-const { title, lang } = props;
+const works = projects(lang === "en");
 
-const ownerName = lang === "ru" ? "Андрей Борисенко" : "Andrew Borisenko";
+const current = works.findIndex(
+    (project) => project.href === Astro.url.pathname.replace(/\/?$/, "/"),
+);
+
+const next = works[(current + 1) % works.length];
 ---
 
-<!doctype html>
-<html class="no-js" lang="ru">
-    <head>
-        <Header {...props} />
-    </head>
-    <body>
-        <header>
-            <nav>
-                <menu>
-                    <li>
-                        <a href="/index.html" class="return-back">
-                            {ownerName}
-                        </a>
-                    </li>
-                </menu>
-            </nav>
-            <h1>{title}</h1>
-        </header>
-        <main><slot /></main>
-    </body>
-</html>
+<Layout {lang} {title}>
+    <a class="back" href="/projects/" hreflang="ru"
+        ><Arrow />{lang === "en" ? "All projects" : "Все проекты"}</a
+    >
+    <h1 class="page-title">{title}</h1>
+    <article class="story"><slot /></article>
+    <a class="next" href={next.href} hreflang={next.lang}>
+        <img src={next.image} width="160" height="100" loading="lazy" alt="" />
+        <span
+            >{lang === "en" ? "Next project" : "Следующий проект"}<strong>{next.name}</strong></span
+        >
+        <Arrow />
+    </a>
+</Layout>

@@ -1,9 +1,24 @@
 ---
 import Layout from "../../layouts/LayoutProject.astro";
+
+const steps = [
+    "Запуск конфигуратора на телефоне",
+    "Меню конфигуратора",
+    "Выбор передатчика Смартлинк",
+    "Настройки тахографа",
+    "Настройки лицензии",
+];
+
+const statuses = [
+    "Смартлинк не подключён",
+    "Карта менеджера не вставлена",
+    "Красный индикатор подключения",
+    "Жёлтый индикатор подключения",
+];
 ---
 
 <Layout title="Конфигуратор тахографов">
-    <img src="/img/dtco-conf/device-dtco.jpg" alt="Рендер конфигуратора" />
+    <img src="/img/cases/dtco-configurator.webp" alt="Рендер конфигуратора" />
 
     <p>
         Менеджеры настраивают тахографы партиями по&nbsp;10—20 штук под&nbsp;нужды заказчиков:
@@ -15,7 +30,7 @@ import Layout from "../../layouts/LayoutProject.astro";
         тахографа
     </p>
 
-    <img src="/img/dtco-conf/dtco-with-smartlink.jpg" alt="Тахограф со смартлинком" />
+    <img src="/img/cases/dtco-with-smartlink.webp" alt="Тахограф со смартлинком" />
 
     <p>
         Конфигуратор (DTCO Configuration App) упрощает настройку цифровых тахографов. Менеджер
@@ -23,17 +38,28 @@ import Layout from "../../layouts/LayoutProject.astro";
         и&nbsp;настраивает&nbsp;его с&nbsp;телефона.
     </p>
 
-    <img src="/img/dtco-conf/workflow2.png" alt="Экраны приложения" />
+    <figure class="workflow">
+        {steps.map((alt, index) => (
+            <img src={`/img/cases/dtco-flow-${index + 1}.webp`} {alt} loading="lazy" />
+        ))}
+    </figure>
 
     <p>
         Программа предупреждает пользователя, если в&nbsp;тахограф не&nbsp;вставлена рабочая
         карточка менеджера или&nbsp;потеряно соединение со&nbsp;смартлинком.
     </p>
 
-    <img
-        src="/img/dtco-conf/error-warnings2.png"
-        alt="Варианты шапки приложения в разных случаях"
-    />
+    <figure class="statuses">
+        {statuses.map((alt, index) => (
+            <img
+                src={`/img/cases/dtco-status-${index + 1}.webp`}
+                {alt}
+                loading="lazy"
+                width="525"
+                height="118"
+            />
+        ))}
+    </figure>
 
     <h3 style="margin-top: 3rem">Мой вклад</h3>
 
@@ -42,3 +68,36 @@ import Layout from "../../layouts/LayoutProject.astro";
         и&nbsp;макетов в&nbsp;Sketch, контроль отрисовки интерфейса под&nbsp;Андроид и&nbsp;АйОс.
     </p>
 </Layout>
+
+<style>
+    figure {
+        display: grid;
+        gap: clamp(0.75rem, 2vw, 1.5rem);
+        align-items: center;
+    }
+    .workflow {
+        grid-template-columns: 1.2fr repeat(4, 1fr);
+    }
+    .workflow img:not(:first-child) {
+        box-shadow:
+            0 0 0 1px var(--rule),
+            0 5px 12px #1919160a;
+    }
+    .statuses {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    @media (max-width: 54rem) {
+        .workflow {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .workflow img:first-child {
+            grid-column: 1 / -1;
+            width: min(52%, 15rem);
+        }
+    }
+    @media (max-width: 42rem) {
+        .statuses {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
