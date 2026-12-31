@@ -1,33 +1,86 @@
 ---
-import Header, { Props as HeaderProps } from "../components/Header.astro";
+import Header, { type Props as HeaderProps } from "../components/Header.astro";
+import Arrow from "../components/Arrow.astro";
 
-export interface Props extends HeaderProps {}
+export interface Props extends HeaderProps {
+    home?: boolean;
+}
 
-const props = Astro.props;
+const { lang = "ru", title, description, home } = Astro.props;
 
-const ownerName = props.lang === "ru" ? "Андрей Борисенко" : "Andrew Borisenko";
+const en = lang === "en";
+
+const root = en ? "/en/" : "/";
+
+const current = Astro.url.pathname;
 ---
 
 <!doctype html>
-<html class="no-js" lang={props.lang}>
+<html lang={lang}>
     <head>
-        <Header {...props} />
-        <style>
-            section + section {
-                margin-top: 2rem;
-            }
-            section h3 small {
-                font-size: 75%;
-            }
-        </style>
+        <Header {lang} {title} {description} />
     </head>
-    <body>
-        <header class="mainpage-header">
-            <div class="mainpage-header__avatar">
-                <img src="img/avatar.jpg" width="100" height="100" alt={ownerName} />
-            </div>
-            <h1>{ownerName}</h1>
+    <body id="top">
+        <a class="skip" href="#main">{en ? "Skip to content" : "К содержанию"}</a>
+        <header class="masthead">
+            <a class="brand" href={root}>
+                <svg width="51" height="38" viewBox="0 0 51 38" aria-hidden="true">
+                    <circle cx="26" cy="19" r="17" fill="var(--red)" />
+                    <ellipse
+                        cx="25.5"
+                        cy="19"
+                        rx="26"
+                        ry="7"
+                        stroke="currentColor"
+                        stroke-width="2.5"
+                        fill="none"
+                        transform="rotate(-24 25.5 19)"
+                    /></svg
+                >seigiard
+            </a>
+            <nav aria-label={en ? "Main" : "Основная"}>
+                <a
+                    href="/projects/"
+                    hreflang="ru"
+                    aria-current={current === "/projects/" ? "page" : undefined}
+                    >{en ? "Projects" : "Проекты"}</a
+                >
+                <a href={root + "#experience"}>{en ? "Experience" : "Опыт"}</a>
+                <a
+                    href="/tumblr/"
+                    hreflang="ru"
+                    aria-current={current === "/tumblr/" ? "page" : undefined}
+                    >{en ? "Archive" : "Архив"}</a
+                >
+            </nav>
+            {home ? (
+                <div class="languages">
+                    <a
+                        href="/"
+                        lang="ru"
+                        hreflang="ru"
+                        aria-label="Русский"
+                        aria-current={!en ? "page" : undefined}
+                        >RU</a
+                    >
+                    <span>/</span>
+                    <a
+                        href="/en/"
+                        lang="en"
+                        hreflang="en"
+                        aria-label="English"
+                        aria-current={en ? "page" : undefined}
+                        >EN</a
+                    >
+                </div>
+            ) : (
+                <span class="languages">{lang.toUpperCase()}</span>
+            )}
         </header>
-        <main><slot /></main>
+        <main id="main"><slot /></main>
+        <footer>
+            <a class="mail" href="mailto:seigiard@gmail.com">seigiard@gmail.com<Arrow /></a>
+            <a class="up" href="#top">{en ? "Back to top" : "Наверх"}<Arrow /></a>
+        </footer>
     </body>
 </html>

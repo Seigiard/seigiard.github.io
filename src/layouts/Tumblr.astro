@@ -1,43 +1,24 @@
 ---
-import Header, { Props as HeaderProps } from '../components/Header.astro';
+import Layout from "./Layout.astro";
+import Arrow from "../components/Arrow.astro";
 
-export interface Props extends HeaderProps {
+interface Props {
+    title: string;
     backLink?: boolean;
 }
 
-const props = Astro.props;
-
-const { title, lang, backLink } = props;
-
-const ownerName = lang === 'ru' ? 'Андрей Борисенко' : 'Andrew Borisenko';
+const { title, backLink } = Astro.props;
 ---
-
-<!doctype html>
-<html class='no-js' lang='ru'>
-    <head>
-        <Header {...props} />
-    </head>
-    <body>
-        <header>
-            <nav>
-                <menu>
-                    <li>
-                        {
-                            backLink ? (
-                                <a href='/tumblr' class='return-back'>
-                                    Tumblr Archive
-                                </a>
-                            ) : (
-                                <a href='/index.html' class='return-back'>
-                                    {ownerName}
-                                </a>
-                            )
-                        }
-                    </li>
-                </menu>
-            </nav>
-            <h1>{title}</h1>
-        </header>
-        <main><slot /></main>
-    </body>
-</html>
+<Layout lang="ru" {title}>
+    {backLink ? (
+        <article class="story post">
+            <a href="/tumblr/" class="back"><Arrow />Архив Tumblr</a>
+            <slot />
+        </article>
+    ) : (
+        <>
+            <h1 class="page-title">Архив Tumblr</h1>
+            <slot />
+        </>
+    )}
+</Layout>

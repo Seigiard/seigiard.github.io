@@ -1,0 +1,208 @@
+---
+import { parse } from "node:path";
+import { earlierProjects } from "./earlier-projects";
+
+const previews = new Map([
+    ["enjoyme-ru", ["projects/enjoy-me.png", "projects/enjoy-me-2.png"]],
+    ["finedesigngroup-ru", ["projects/finedesign-ru.png", "projects/finedesign-ru-2.png"]],
+    ["yagoodza-ru", ["projects/yagoodza-ru-1.png", "projects/yagoodza-ru-2.png"]],
+    ["pokupator-ru", ["projects/pokupator-ru.png"]],
+    ["librissimo-ru", ["projects/librissimo-ru-1.png", "projects/librissimo-ru-2.png"]],
+    ["consulting-ua", ["projects/consulting-ua.png"]],
+    ["medisa-info", ["projects/medisa-info.png"]],
+    ["keyboard-layout", ["keyboard-preview.png"]],
+    ["znkmtr", ["znkmr/znkmr-teaser.png"]],
+    ["bureau-school-rating", ["bureau-school-rating/teaser-rating.png"]],
+]);
+---
+
+<div id="earlier">
+    {earlierProjects.map((group) => {
+        if (group.inline) {
+            return (
+                <section id={group.id}>
+                    <h2>{group.ru}</h2>
+                    <p class="summary">
+                        За два года на платформе InSales я разработал с дюжину интернет-магазинов.
+                        Среди них —
+                        {group.items.map((item, index) => [
+                            index === 0 ? "" : index === group.items.length - 1 ? " и " : ", ",
+                            <span id={item.id}>{item.name}</span>,
+                        ])}. Все четыре уже недоступны.
+                    </p>
+                </section>
+            );
+        }
+
+        const illustrated = group.items.filter((item) => previews.has(item.id));
+        const other = group.items.filter((item) => !previews.has(item.id));
+
+        return (
+            <section id={group.id}>
+                <h2>{group.ru}</h2>
+                {group.id === "artais" && (
+                    <p class="summary">
+                        С 2008 по 2013 год в студии Artais я сверстал более 50 сайтов и разработал
+                        библиотеку элементов для типовых страниц. Среди моих работ — medisa.info и
+                        consulting.ua. Многие сайты с тех пор изменились или закрылись.
+                    </p>
+                )}
+                {illustrated.length > 0 && (
+                    <div class="gallery">
+                        {illustrated.map((item) => (
+                            <article id={item.id} lang={item.lang}>
+                                <div class="shots">
+                                    {previews.get(item.id)?.map((file, index) => (
+                                        <a
+                                            href={"/img/" + file}
+                                            aria-label={item.name + ", изображение " + (index + 1)}
+                                        >
+                                            <img
+                                                loading="lazy"
+                                                src={`/img/previews/${parse(file).name}.webp`}
+                                                alt=""
+                                            />
+                                        </a>
+                                    ))}
+                                </div>
+                                <h3>{item.url ? <a href={item.url}>{item.name}</a> : item.name}</h3>
+                                <p>{item.description}</p>
+                                {item.id === "yagoodza-ru" && (
+                                    <a
+                                        class="more"
+                                        href="http://turbomilk.ru/portfolio/web_sites/yagoodza/"
+                                        >Статья Турбомилка</a
+                                    >
+                                )}
+                            </article>
+                        ))}
+                    </div>
+                )}
+                {group.id === "artais" ? (
+                    <p class="domains">
+                        Также работал над
+                        {other.map((item, index) => [
+                            index === 0 ? "" : ", ",
+                            <span id={item.id}>{item.name}</span>,
+                        ])}.
+                    </p>
+                ) : (
+                    other.map((item) => (
+                        <article id={item.id} lang={item.lang}>
+                            <h3>{item.url ? <a href={item.url}>{item.name}</a> : item.name}</h3>
+                            <p>{item.description}</p>
+                        </article>
+                    ))
+                )}
+            </section>
+        );
+    })}
+</div>
+
+<style>
+    section {
+        border-top: 2px solid;
+        margin-top: clamp(2.5rem, 5vw, 5rem);
+    }
+    h2 {
+        margin-block: 1.25rem clamp(1.25rem, 2vw, 2rem);
+        font-size: clamp(2rem, 3.2vw, 3.3rem);
+        break-after: avoid;
+    }
+    .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+        gap: var(--gutter);
+        margin-bottom: 1.5rem;
+    }
+    @media (min-width: 48rem) {
+        #freelance .gallery {
+            grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+        }
+    }
+    .shots {
+        display: flex;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+    }
+    .shots a {
+        flex: 1;
+        min-width: 0;
+        background: #e8e7e0;
+    }
+    img {
+        width: 100%;
+        aspect-ratio: 1.5;
+        object-fit: cover;
+        object-position: center top;
+    }
+    .shots a:only-child img {
+        aspect-ratio: 2;
+        object-fit: contain;
+        object-position: center;
+    }
+    .summary {
+        max-width: 68ch;
+        font-size: inherit;
+        color: inherit;
+    }
+    .summary + .gallery {
+        margin-top: 1.5rem;
+    }
+    .domains span {
+        white-space: nowrap;
+    }
+    .summary span {
+        font-weight: 620;
+    }
+    .domains span:target,
+    .summary span:target,
+    article:target h3,
+    section:target h2 {
+        color: var(--link);
+    }
+    h3 {
+        font-size: clamp(1.25rem, 1.8vw, 1.75rem);
+    }
+    h3 a {
+        text-decoration-color: var(--rule);
+    }
+    p,
+    .more {
+        font-size: clamp(1rem, 1.25vw, 1.125rem);
+        color: var(--muted);
+    }
+    .gallery p,
+    .more {
+        margin-top: 0.5rem;
+    }
+    .more {
+        display: inline-block;
+    }
+    section > article {
+        display: grid;
+        grid-template-columns: 26% 1fr;
+        column-gap: var(--gutter);
+        align-items: baseline;
+        padding-block: 0.7rem;
+        border-top: 1px solid var(--rule);
+    }
+    section > article h3 {
+        font-size: clamp(1rem, 1.4vw, 1.3rem);
+        letter-spacing: -0.02em;
+    }
+    @media (max-width: 48rem) {
+        section > article {
+            grid-template-columns: 1fr;
+            row-gap: 0.2rem;
+        }
+        .gallery {
+            row-gap: 1.75rem;
+        }
+    }
+    @media print {
+        article {
+            break-inside: avoid;
+        }
+    }
+</style>

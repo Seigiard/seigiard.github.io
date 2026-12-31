@@ -1,0 +1,101 @@
+<div class="portrait" aria-hidden="true">
+    <svg viewBox="0 0 640 580">
+        <defs>
+            <clipPath id="bust" clipPathUnits="objectBoundingBox">
+                <path
+                    transform="scale(0.001666666667)"
+                    d="M0 600V584L138 516Q160 501 191 456L188 434Q164 400 155 359Q132 361 124 317C119 296 102 264 119 240Q129 231 143 245C144 186 151 134 178 104C206 67 245 43 291 43C348 43 400 90 421 129Q437 169 450 227Q473 201 478 233C481 261 468 282 463 309Q459 342 438 345Q432 382 423 417L424 444Q456 466 481 497L600 548V600Z"
+                />
+            </clipPath>
+        </defs>
+        <circle class="disc" cx="353" cy="271" r="265" fill="var(--red)" />
+        <g class="orbit">
+            <ellipse
+                cx="320"
+                cy="325"
+                rx="331"
+                ry="89"
+                transform="rotate(-24 320 325)"
+                stroke="currentColor"
+                stroke-width="2.5"
+                fill="none"
+            />
+        </g>
+
+        <polygon
+            class="cutout"
+            transform="translate(23 -22)"
+            fill="var(--paper)"
+            points="0,600 0,580 134,510 183,453 149,365 126,352 103,278 114,234 136,226 145,153 172,102 209,65 251,42 302,35 350,47 390,76 425,119 447,177 455,216 475,209 486,233 475,295 463,339 444,352 430,440 491,493 600,541 600,600"
+        />
+    </svg>
+    <div class="head">
+        <img src="/img/avatar.jpg" width="600" height="600" alt="" />
+        <canvas width="600" height="600"></canvas>
+        <svg viewBox="0 0 600 600">
+            <defs>
+                <pattern
+                    id="screen"
+                    width="4"
+                    height="4"
+                    patternUnits="userSpaceOnUse"
+                    patternTransform="rotate(30)"
+                >
+                    <circle cx="2" cy="2" r="1.15" fill="#121210" />
+                </pattern>
+            </defs>
+            <path fill="url(#screen)" opacity=".29" d="M0 0h600v600H0z" />
+        </svg>
+    </div>
+    <svg viewBox="0 0 640 580">
+        <g class="orbit">
+            <g transform="rotate(-24 320 325)">
+                <path
+                    d="M-11 325a331 89 0 0 0 662 0"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                />
+                <circle class="satellite" cx="54" cy="378" r="17" fill="var(--red)" />
+            </g>
+        </g>
+    </svg>
+</div>
+
+<style>
+    .portrait {
+        position: relative;
+        aspect-ratio: 640 / 580;
+    }
+    svg,
+    .head,
+    canvas,
+    img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+    }
+    svg {
+        overflow: visible;
+    }
+    .head {
+        width: 93.75%;
+        height: auto;
+        bottom: auto;
+        aspect-ratio: 1;
+        transform: translate(calc(100% / 30), calc(-100% / 30));
+        clip-path: url(#bust);
+    }
+    img,
+    canvas {
+        filter: grayscale(1) contrast(1.3);
+    }
+</style>
+<script>
+    import { animatePortrait } from "./cover";
+
+    const portrait = document.querySelector<HTMLDivElement>(".portrait");
+
+    if (portrait) animatePortrait(portrait);
+</script>

@@ -1,33 +1,46 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import Cover from "../components/Cover.astro";
+import ProjectIndex from "../components/ProjectIndex.astro";
 ---
 
-<Layout lang="en">
-    <h2>Summary</h2>
-    <p>Results-oriented professional with twenty years experience in Web Development.</p>
-    <p>
-        I make it my goal to create applications and web-sites with the user in mind, creating
-        applications with a useable and intuitive user interface experience. Also I understand the
-        importance of creating highly readable and easily maintainable source code.
-    </p>
-    <p>
-        I am constantly striving to learn new technologies and look to ways to better myself in this
-        rapidly changing industry.
-    </p>
-    <h2>Technical Skills</h2>
-    <ul>
-        <li>Strong experience in PWA/SPA/Front-End Development;</li>
-        <li>Strong Javascript knowledge;</li>
-        <li>Strong experience in Site SpeedUp and Accessibility;</li>
-        <li>Strong HTML & CSS knowledge;</li>
-        <li>Experience in UI/UX, Typography and Design</li>
-        <li>Experience in UI Prototyping & Wire framing</li>
-        <li>Experience in Agile and Scrum Processes</li>
-        <li>Experience in People Management</li>
-    </ul>
-    <h2>Latest Technologies</h2>
-    <p>React, Typescript, Next.js, Apollo GraphQL, MobX, Material UI, JS, HTML, CSS</p>
-    <section class="avoid-page-break">
+<Layout lang="en" home>
+    <Cover en />
+    <ProjectIndex en />
+    <section class="about">
+        <h2>Summary</h2>
+        <div>
+            <p>Results-oriented professional with twenty years experience in Web Development.</p>
+            <p>
+                I make it my goal to create applications and web-sites with the user in mind,
+                creating applications with a useable and intuitive user interface experience. Also I
+                understand the importance of creating highly readable and easily maintainable source
+                code.
+            </p>
+            <p>
+                I am constantly striving to learn new technologies and look to ways to better myself
+                in this rapidly changing industry.
+            </p>
+        </div>
+    </section>
+    <section class="about">
+        <h2>Technical Skills</h2>
+        <div>
+            <ul>
+                <li>Strong experience in PWA/SPA/Front-End Development;</li>
+                <li>Strong Javascript knowledge;</li>
+                <li>Strong experience in Site SpeedUp and Accessibility;</li>
+                <li>Strong HTML & CSS knowledge;</li>
+                <li>Experience in UI/UX, Typography and Design</li>
+                <li>Experience in UI Prototyping & Wire framing</li>
+                <li>Experience in Agile and Scrum Processes</li>
+                <li>Experience in People Management</li>
+            </ul>
+            <h3>Latest Technologies</h3>
+            <p>React, Typescript, Next.js, Apollo GraphQL, MobX, Material UI, JS, HTML, CSS</p>
+        </div>
+    </section>
+    <section class="timeline" id="experience">
         <h2>Work Experience</h2>
         <section>
             <header>
