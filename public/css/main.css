@@ -31,8 +31,7 @@ footer a,
 .section-head a,
 .mail,
 .experience,
-.back,
-.years a {
+.back {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
@@ -46,8 +45,7 @@ footer a,
     line-height: 1;
 }
 .masthead nav,
-.languages,
-.years {
+.languages {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
@@ -127,14 +125,12 @@ footer {
 .section-head,
 #work,
 .about,
-.timeline,
-.year {
+.timeline {
     min-width: 0;
 }
 .section-head,
 .about,
-.timeline,
-.year {
+.timeline {
     border-top: 2px solid;
     padding-top: 1.6rem;
 }
@@ -152,23 +148,17 @@ footer {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--gutter);
 }
-figcaption,
-.year small,
-.year time,
-#timestamp,
-.tag {
+figcaption {
     font-size: 0.88em;
     color: var(--muted);
 }
 .about,
 .timeline,
-.year,
 .timeline section,
 .story {
     margin-top: var(--space);
 }
 .about,
-.year,
 .timeline section {
     display: grid;
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
@@ -319,57 +309,6 @@ summary::marker {
 .row ul + h3 {
     margin-top: 1.25rem;
 }
-.post {
-    margin-top: 0;
-    max-width: 48rem;
-}
-.post h1:where(:empty, [id^="vyskytla-sa-chyba"]) {
-    display: none;
-}
-.post h1 {
-    font-size: clamp(2rem, 4.6vw, 4rem);
-    margin-block: 0.65em;
-}
-.post :is(table, iframe) {
-    max-width: 100%;
-}
-.post table {
-    display: block;
-    overflow: auto;
-}
-.years {
-    gap: 0.4rem 1.5rem;
-    border-top: 1px solid var(--rule);
-    padding-top: 1rem;
-}
-.year {
-    margin-top: 3rem;
-    grid-template-columns: 1fr 4fr;
-}
-.year h2 {
-    color: var(--link);
-}
-.year ul {
-    padding: 0;
-    list-style: none;
-}
-.year li {
-    border-bottom: 1px solid var(--rule);
-    margin: 0;
-}
-.year a {
-    text-decoration: none;
-    display: grid;
-    grid-template-columns: 4em 1fr auto;
-    align-items: baseline;
-    gap: 1rem;
-    padding-block: 1rem;
-}
-.year time,
-.year small,
-.years {
-    font-variant-numeric: tabular-nums;
-}
 @media (prefers-reduced-motion: no-preference) {
     .brand svg {
         transition: transform 320ms var(--ease-out);
@@ -397,7 +336,6 @@ summary::marker {
     }
 }
 @media (hover: hover) and (pointer: fine) {
-    .year a:hover span,
     .masthead nav a:hover {
         text-decoration: underline;
     }
@@ -472,8 +410,7 @@ summary::marker {
     }
     .section-head,
     .about,
-    .timeline,
-    .year {
+    .timeline {
         padding-top: 1.2rem;
     }
     .section-head {
@@ -491,25 +428,15 @@ summary::marker {
         grid-template-columns: minmax(0, 1fr);
     }
     .about,
-    .timeline section,
-    .year {
+    .timeline section {
         display: block;
     }
     .about h2,
-    .timeline section > header,
-    .year h2 {
+    .timeline section > header {
         margin-bottom: 1.25rem;
     }
     .timeline section {
         padding-block: 1.65rem 2.5rem;
-    }
-    .year a {
-        grid-template-columns: 3em 1fr;
-        gap: 0.25rem 0.75rem;
-    }
-    .year small {
-        grid-column: 2;
-        font-size: 0.75rem;
     }
     .story > img,
     .story figure,

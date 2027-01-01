@@ -2,15 +2,7 @@
     "$schema": "./node_modules/oxfmt/configuration_schema.json",
     "tabWidth": 4,
     "sortPackageJson": false,
-    "ignorePatterns": [
-        ".astro/**",
-        "dist/**",
-        "tools/oxlint/anti-slop/**",
-        "src/content/tumblr/**",
-        "src/pages/tumblr/**",
-        "src/layouts/Tumblr.astro",
-        "public/meizu-m2/**"
-    ],
+    "ignorePatterns": [".astro/**", "dist/**", "tools/oxlint/anti-slop/**", "public/meizu-m2/**"],
     "astro": {
         "compressHTML": "html"
     }
