@@ -1,10 +1,22 @@
 ---
 import Layout from "../../layouts/LayoutProject.astro";
+import ResponsiveImage from "../../components/ResponsiveImage.astro";
+import cover from "../../assets/cases/workshoptab-wizard.webp";
+import codeToWizard from "../../assets/cases/code-to-wizard.webp";
+import wizardToFxml from "../../assets/cases/wizard-to-fxml.webp";
+import wizardView from "../../assets/workshoptab/wizard-view.png";
+import layoutRules from "../../assets/workshoptab/ui-layout-rules.png";
 ---
 
 <Layout title="Воркшоптаб Визард">
     <p>
-        <img src="/img/cases/workshoptab-wizard.webp" alt="Планшет Воркшоптаб" />
+        <ResponsiveImage
+            src={cover}
+            sizes="(max-width: 70rem) 90vw, 70rem"
+            loading="eager"
+            fetchpriority="high"
+            alt="Планшет Воркшоптаб"
+        />
     </p>
     <p>
         Вокршоптаб Визард (WorkshopTab Wizard) проводит проверку грузовых машин с&nbsp;помощью
@@ -22,14 +34,15 @@ import Layout from "../../layouts/LayoutProject.astro";
         и&nbsp;упростить внесение визуальных изменений в&nbsp;проект без привлечения разработчиков.
     </p>
 
-    <img src="/img/workshoptab-wizard/wizard-view.png" alt="Вид интерфейса" />
+    <ResponsiveImage src={wizardView} sizes="(max-width: 70rem) 90vw, 70rem" alt="Вид интерфейса" />
 
     <p>
         Генератор страниц форм Визарда позволяет менеджерам быстро создавать прототипы страниц
         и&nbsp;согласовывать их&nbsp;с&nbsp;клиентами.
     </p>
-    <img
-        src="/img/cases/code-to-wizard.webp"
+    <ResponsiveImage
+        src={codeToWizard}
+        sizes="(max-width: 70rem) 90vw, 70rem"
         alt="JSON-структура превращается в интерактивный прототип"
     />
 
@@ -38,15 +51,21 @@ import Layout from "../../layouts/LayoutProject.astro";
         нужный экран и&nbsp;работать над кодом приложения, а&nbsp;не&nbsp;вёрсткой.
     </p>
 
-    <img
-        src="/img/cases/wizard-to-fxml.webp"
+    <ResponsiveImage
+        src={wizardToFxml}
+        sizes="(max-width: 77.78rem) 67.5vw, 52.5rem"
         alt="Экспорт страниц прототипа в fxml-лэйауты"
         style="width: 75%"
+        widths={[384, 480, 640, 800, 960, 1120, 1280, 1600, 1680, wizardToFxml.width]}
     />
 
     <p>Библиотека элементов и&nbsp;код-стайл помогают разработчикам писать код легко.</p>
 
-    <img src="/img/workshoptab-wizard/ui-layout-rules.png" alt="Библиотека элементов" />
+    <ResponsiveImage
+        src={layoutRules}
+        sizes="(max-width: 70rem) 90vw, 70rem"
+        alt="Библиотека элементов"
+    />
 
     <h3>Мой вклад</h3>
 

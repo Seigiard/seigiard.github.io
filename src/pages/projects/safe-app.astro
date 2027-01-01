@@ -1,14 +1,17 @@
 ---
 import Layout from "../../layouts/LayoutProject.astro";
+import ResponsiveImage from "../../components/ResponsiveImage.astro";
+import cover from "../../assets/cases/safe-app.webp";
 
 const screens = ["Главное меню", "Заправка", "Проверка автомобиля", "Журнал событий"];
 ---
 
 <Layout title="Приложение С-Е-Й-Ф">
-    <img
-        src="/img/cases/safe-app.webp"
-        width="1600"
-        height="754"
+    <ResponsiveImage
+        src={cover}
+        sizes="(max-width: 70rem) 90vw, 70rem"
+        loading="eager"
+        fetchpriority="high"
         alt="Меню приложения С-Е-Й-Ф на телефоне"
     />
     <p>

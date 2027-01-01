@@ -1,5 +1,7 @@
 ---
 import Layout from "../../layouts/LayoutProject.astro";
+import ResponsiveImage from "../../components/ResponsiveImage.astro";
+import cover from "../../assets/cases/guidetoiceland-com.webp";
 ---
 
 <Layout lang="en" title="GuideToIceland.com">
@@ -8,9 +10,12 @@ import Layout from "../../layouts/LayoutProject.astro";
         the world&#39;s largest collaboration for Icelandic travel services.
     </p>
     <figure>
-        <img
+        <ResponsiveImage
             class="img-browser"
-            src="/img/cases/guidetoiceland-com.webp"
+            src={cover}
+            sizes="(max-width: 70rem) 90vw, 70rem"
+            loading="eager"
+            fetchpriority="high"
             alt="Screenshot of GuideToIceland.com main page"
         />
         <figcaption>GuideToIceland.com main page</figcaption>

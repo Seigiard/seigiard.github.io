@@ -1,0 +1,49 @@
+---
+import Arrow from "./Arrow.astro";
+import ResponsiveImage from "./ResponsiveImage.astro";
+import type { projects } from "./projects";
+import dtcoPreview from "../assets/cases/dtco-with-smartlink.webp";
+
+type Project = ReturnType<typeof projects>[number];
+
+interface Props {
+    project: Project;
+    full: boolean;
+    index: number;
+    selectionSlot?: number;
+}
+
+const { project, full, index, selectionSlot } = Astro.props;
+
+const { href, name, image, description, lang } = project;
+
+const slot = selectionSlot ?? (full && index < 2 ? index : undefined);
+
+const sizes =
+    slot === 0
+        ? "(max-width: 43rem) 90vw, (max-width: 58rem) 46vw, min(55vw, 52rem)"
+        : slot === 1
+          ? "(max-width: 43rem) 90vw, (max-width: 58rem) 46vw, min(36vw, 35rem)"
+          : full
+            ? "(max-width: 43rem) 20vw, 12vw"
+            : "90vw";
+
+const eager = slot === 0 || (full && index === 1);
+---
+
+<a {href} hreflang={lang} class={!full || index < 2 ? "feature" : "entry"}>
+    <div class="print">
+        <ResponsiveImage
+            src={full && href === "/projects/dtco-configurator/" ? dtcoPreview : image}
+            sizes={sizes}
+            loading={eager ? "eager" : "lazy"}
+            fetchpriority={slot === 0 ? "high" : undefined}
+            widths={full && index >= 2 ? [384] : undefined}
+            alt=""
+        />
+    </div>
+    {full && <span class="number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>}
+    <h3>{name}</h3>
+    <span class="description">{description}</span>
+    <Arrow />
+</a>

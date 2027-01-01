@@ -1,5 +1,17 @@
 ---
 import Layout from "../../layouts/LayoutProject.astro";
+import ResponsiveImage from "../../components/ResponsiveImage.astro";
+import cover from "../../assets/cases/dtco-configurator.webp";
+import smartlink from "../../assets/cases/dtco-with-smartlink.webp";
+import flow1 from "../../assets/cases/dtco-flow-1.webp";
+import flow2 from "../../assets/cases/dtco-flow-2.webp";
+import flow3 from "../../assets/cases/dtco-flow-3.webp";
+import flow4 from "../../assets/cases/dtco-flow-4.webp";
+import flow5 from "../../assets/cases/dtco-flow-5.webp";
+import status1 from "../../assets/cases/dtco-status-1.webp";
+import status2 from "../../assets/cases/dtco-status-2.webp";
+import status3 from "../../assets/cases/dtco-status-3.webp";
+import status4 from "../../assets/cases/dtco-status-4.webp";
 
 const steps = [
     "Запуск конфигуратора на телефоне",
@@ -15,10 +27,20 @@ const statuses = [
     "Красный индикатор подключения",
     "Жёлтый индикатор подключения",
 ];
+
+const flows = [flow1, flow2, flow3, flow4, flow5];
+
+const statusImages = [status1, status2, status3, status4];
 ---
 
 <Layout title="Конфигуратор тахографов">
-    <img src="/img/cases/dtco-configurator.webp" alt="Рендер конфигуратора" />
+    <ResponsiveImage
+        src={cover}
+        sizes="(max-width: 70rem) 90vw, 70rem"
+        loading="eager"
+        fetchpriority="high"
+        alt="Рендер конфигуратора"
+    />
 
     <p>
         Менеджеры настраивают тахографы партиями по&nbsp;10—20 штук под&nbsp;нужды заказчиков:
@@ -30,7 +52,11 @@ const statuses = [
         тахографа
     </p>
 
-    <img src="/img/cases/dtco-with-smartlink.webp" alt="Тахограф со смартлинком" />
+    <ResponsiveImage
+        src={smartlink}
+        sizes="(max-width: 70rem) 90vw, 70rem"
+        alt="Тахограф со смартлинком"
+    />
 
     <p>
         Конфигуратор (DTCO Configuration App) упрощает настройку цифровых тахографов. Менеджер
@@ -39,8 +65,13 @@ const statuses = [
     </p>
 
     <figure class="workflow">
-        {steps.map((alt, index) => (
-            <img src={`/img/cases/dtco-flow-${index + 1}.webp`} {alt} loading="lazy" />
+        {flows.map((src, index) => (
+            <ResponsiveImage
+                src={src}
+                sizes="(max-width: 54rem) 46vw, 13vw"
+                loading="lazy"
+                alt={steps[index]}
+            />
         ))}
     </figure>
 
@@ -50,13 +81,12 @@ const statuses = [
     </p>
 
     <figure class="statuses">
-        {statuses.map((alt, index) => (
-            <img
-                src={`/img/cases/dtco-status-${index + 1}.webp`}
-                {alt}
+        {statusImages.map((src, index) => (
+            <ResponsiveImage
+                {src}
+                sizes="(max-width: 42rem) 90vw, 34vw"
                 loading="lazy"
-                width="525"
-                height="118"
+                alt={statuses[index]}
             />
         ))}
     </figure>
@@ -78,7 +108,7 @@ const statuses = [
     .workflow {
         grid-template-columns: 1.2fr repeat(4, 1fr);
     }
-    .workflow img:not(:first-child) {
+    .workflow :global(img:not(:first-child)) {
         box-shadow:
             0 0 0 1px var(--rule),
             0 5px 12px #1919160a;
@@ -90,7 +120,7 @@ const statuses = [
         .workflow {
             grid-template-columns: repeat(2, minmax(0, 1fr));
         }
-        .workflow img:first-child {
+        .workflow :global(img:first-child) {
             grid-column: 1 / -1;
             width: min(52%, 15rem);
         }

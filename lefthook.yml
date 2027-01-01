@@ -14,7 +14,7 @@ pre-commit:
           glob: "**/*.{astro,ts,tsx,js,jsx,mjs,cjs,css,json,yaml,yml,md,html}"
           run: bunx --no-install oxfmt --check --no-error-on-unmatched-pattern {staged_files}
         - name: styles
-          glob: "public/css/**/*.css"
+          glob: "{public/css,src/styles}/**/*.css"
           run: bunx --no-install stylelint --max-warnings 0 {staged_files}
 
 pre-push:

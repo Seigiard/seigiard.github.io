@@ -1,5 +1,7 @@
 ---
 import Layout from "../../layouts/LayoutProject.astro";
+import ResponsiveImage from "../../components/ResponsiveImage.astro";
+import cover from "../../assets/cases/shoecarnival-com.webp";
 ---
 
 <Layout lang="en" title="ShoeCarnival.com">
@@ -48,7 +50,11 @@ import Layout from "../../layouts/LayoutProject.astro";
     </figure>
 
     <figure>
-        <img src="/img/cases/shoecarnival-com.webp" alt="ShoeCarnival.com PLP to PDP transition" />
+        <ResponsiveImage
+            src={cover}
+            sizes="(max-width: 70rem) 90vw, 70rem"
+            alt="ShoeCarnival.com PLP to PDP transition"
+        />
         <figcaption>
             Improve <dfn title="Product List Page">PLP</dfn> to
             <dfn title="Product Details Page">PDP</dfn> transition from 6&thinsp;sec. to
