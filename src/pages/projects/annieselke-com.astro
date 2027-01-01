@@ -1,5 +1,7 @@
 ---
 import Layout from "../../layouts/LayoutProject.astro";
+import ResponsiveImage from "../../components/ResponsiveImage.astro";
+import cover from "../../assets/cases/annieselke-com.webp";
 ---
 
 <Layout lang="en" title="AnnieSelke.com">
@@ -39,7 +41,11 @@ import Layout from "../../layouts/LayoutProject.astro";
     <h2>Achievments</h2>
 
     <figure>
-        <img src="/img/cases/annieselke-com.webp" alt="AnnieSelke.com PLP to PDP transition" />
+        <ResponsiveImage
+            src={cover}
+            sizes="(max-width: 70rem) 90vw, 70rem"
+            alt="AnnieSelke.com PLP to PDP transition"
+        />
         <figcaption>
             Improve <dfn title="Product List Page">PLP</dfn> to
             <dfn title="Product Details Page">PDP</dfn> transition to 0.3&thinsp;sec.

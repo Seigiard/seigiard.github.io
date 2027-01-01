@@ -2,6 +2,7 @@
 import { projects } from "../components/projects";
 import Layout from "./Layout.astro";
 import Arrow from "../components/Arrow.astro";
+import ResponsiveImage from "../components/ResponsiveImage.astro";
 
 interface Props {
     title: string;
@@ -26,7 +27,7 @@ const next = works[(current + 1) % works.length];
     <h1 class="page-title">{title}</h1>
     <article class="story"><slot /></article>
     <a class="next" href={next.href} hreflang={next.lang}>
-        <img src={next.image} width="160" height="100" loading="lazy" alt="" />
+        <ResponsiveImage src={next.image} sizes="160px" widths={[384]} loading="lazy" alt="" />
         <span
             >{lang === "en" ? "Next project" : "Следующий проект"}<strong>{next.name}</strong></span
         >
