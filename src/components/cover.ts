@@ -15,6 +15,7 @@ void main(){
     vec3 mapping=mappingData/32.;
     vec3 p=point-vec3(386.,300.,18.);
     float yaw=turn.x*.105, pitch=turn.y*.057;
+    uv=mapping.xy;
     if(mapping.z>0.5){
         vec2 corner=(point.xy-vec2(432.,362.))/vec2(29.,24.);
         p.xy+=vec2(.9,-3.3)*wink*exp(-dot(corner,corner));
@@ -27,21 +28,30 @@ void main(){
         p.xz=mat2(cos(yaw),-sin(yaw),sin(yaw),cos(yaw))*p.xz;
         p.yz=mat2(cos(pitch),-sin(pitch),sin(pitch),cos(pitch))*p.yz;
         p.xy+=turn*vec2(9.,6.);
+        shade=1.02-turn.x*.02;
     }else{
         p.x+=turn.x*6.*(1.-smoothstep(382.,510.,point.y));
+
+        // The neck shares the face texture. Sample below the beard when the chin lifts.
+        float neckX=point.x-391.;
+        uv.y=max(uv.y,494.-.01*neckX*neckX);
+
+        float chinDistance=length((point.xy-vec2(390.+turn.x*15.,325.+turn.y*8.))/vec2(138.,161.));
+        float dx=neckX-turn.x*15.;
+        float shadowY=483.-.0046*dx*dx-turn.x*dx*.04+turn.y*7.;
+        float contact=exp(-abs(point.y-shadowY)/16.)*(1.-smoothstep(80.,128.,abs(dx)));
+        float shadow=mix(.84,1.,smoothstep(.90,1.26,chinDistance))-.19*contact;
+
+        // On the lit side the cast shadow extends past the jaw, leaving a second dark edge.
+        float jawY=513.-length(vec2(dx,30.))-turn.x*dx*.18+turn.y*8.;
+        float light=(1.-smoothstep(-40.,24.,dx))*smoothstep(-10.,21.,point.y-jawY);
+        shade=shadow+light*max(.97-shadow,0.);
     }
     vec2 screen=p.xy*1.1+vec2(315.,288.);
     gl_Position=vec4(screen.x/320.-1.,1.-screen.y/290.,-p.z/500.,1.);
-    uv=mapping.xy;
     jawA=frontLeft;
     jawB=sides;
     if(mapping.z>1.5 && point.x>500.) uv.x-=2.2;
-    float chinDistance=length((point.xy-vec2(390.+turn.x*15.,325.+turn.y*8.))/vec2(138.,161.));
-    float dx=point.x-391.-turn.x*15.;
-    float edgeY=483.-.0046*dx*dx-turn.x*dx*.04+turn.y*7.;
-    float contact=exp(-abs(point.y-edgeY)/16.)*(1.-smoothstep(80.,128.,abs(dx)));
-    float shadow=mix(.84,1.,smoothstep(.90,1.26,chinDistance))-.19*contact;
-    shade=mapping.z>0.5?1.02-turn.x*.02:shadow;
     beard=mapping.z==1. ? smoothstep(270.,332.,point.y):0.;
 }`;
 
