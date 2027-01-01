@@ -5,10 +5,10 @@
     "private": true,
     "packageManager": "bun@1.3.14",
     "scripts": {
-        "check": "bun run lint && bun run format:check && bun run lint:css && bun run lint:ci && bun run typecheck && bun run test && bun run build && bun run audit:dependencies",
+        "check": "bun run lint && bun run format:check && bun run lint:css && bun run lint:ci && bun run typecheck && bun run test && bun run build && bun test tools/site.test.mjs && bun run audit:dependencies",
         "format": "oxfmt --write .",
         "format:check": "oxfmt --check .",
-        "lint:css": "stylelint \"public/css/**/*.css\" --max-warnings 0",
+        "lint:css": "stylelint \"public/css/**/*.css\" \"src/styles/**/*.css\" --max-warnings 0",
         "lint:ci": "arbitre --strict-exit",
         "typecheck": "astro sync && tsc --noEmit",
         "test": "bun test tools/oxlint/anti-slop/dictionary-regression.test.ts",
