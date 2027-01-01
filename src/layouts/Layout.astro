@@ -45,12 +45,7 @@ const current = Astro.url.pathname;
                     >{en ? "Projects" : "Проекты"}</a
                 >
                 <a href={root + "#experience"}>{en ? "Experience" : "Опыт"}</a>
-                <a
-                    href="/tumblr/"
-                    hreflang="ru"
-                    aria-current={current === "/tumblr/" ? "page" : undefined}
-                    >{en ? "Archive" : "Архив"}</a
-                >
+                <a href="https://blog.seigiard.com/" hreflang="ru">{en ? "Blog" : "Блог"}</a>
             </nav>
             {home ? (
                 <div class="languages">
