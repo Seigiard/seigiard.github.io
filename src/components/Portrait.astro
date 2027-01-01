@@ -1,3 +1,21 @@
+---
+import { getImage } from "astro:assets";
+import still from "../assets/mesh/still.webp";
+import face from "../assets/mesh/portrait.webp";
+import jaw from "../assets/mesh/jaw.webp";
+
+const portrait = await getImage({
+    src: still,
+    widths: [480, 640, 960, 1280],
+    format: "webp",
+    quality: 82,
+});
+
+const mobileFace = await getImage({ src: face, width: 750, format: "webp", quality: 82 });
+
+const mobileJaw = await getImage({ src: jaw, width: 800, format: "webp", quality: 82 });
+---
+
 <div class="portrait" aria-hidden="true">
     <svg viewBox="0 0 640 580">
         <g class="orbit">
@@ -18,8 +36,18 @@
             points="4,580 44,534 163,478 195,423 207,408 172,346 151,347 124,280 122,225 136,204 156,208 162,137 185,82 225,43 294,16 349,22 405,48 448,91 477,187 496,181 509,199 498,267 475,327 464,329 453,417 500,471 640,535 640,580"
         />
     </svg>
-    <img class="head" src="/mesh/still.webp" alt="" width="1280" height="1160" />
+    <img
+        class="head"
+        src={portrait.src}
+        srcset={portrait.srcSet.attribute}
+        sizes="(max-width: 48rem) 38vw, 36rem"
+        loading="eager"
+        alt=""
+        width={still.width}
+        height={still.height}
+    />
     <canvas width="1280" height="1160"></canvas>
+    <span hidden data-mobile-face={mobileFace.src} data-mobile-jaw={mobileJaw.src}></span>
     <svg viewBox="0 0 640 580">
         <g class="orbit">
             <g class="ring" transform="rotate(-22 338 305)">
@@ -34,6 +62,23 @@
         </g>
     </svg>
 </div>
+
+<script is:inline>
+    const portrait = document.querySelector(".portrait");
+
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+
+    if (portrait) {
+        portrait.addEventListener("click", () => {
+            if (!motion.matches && portrait.dataset.ready !== "true") {
+                portrait.dataset.queuedWink = "true";
+            }
+        });
+        motion.addEventListener("change", (event) => {
+            if (event.matches) delete portrait.dataset.queuedWink;
+        });
+    }
+</script>
 
 <style>
     .portrait {

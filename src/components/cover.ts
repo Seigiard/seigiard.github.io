@@ -103,20 +103,95 @@ void main(){
     gl_FragColor=vec4(vec3(ink),1.);
 }`;
 
-async function loadTextures() {
+async function loadTextures(portrait: HTMLElement) {
+    const mobile = portrait.querySelector<HTMLElement>("[data-mobile-face]");
+    const isMobile = matchMedia("(max-width: 48rem)").matches;
+
+    const face =
+        isMobile && mobile?.dataset.mobileFace ? mobile.dataset.mobileFace : "/mesh/portrait.webp";
+
+    const jaw = isMobile && mobile?.dataset.mobileJaw ? mobile.dataset.mobileJaw : "/mesh/jaw.webp";
+
     return Promise.all(
         [
-            ["face", "portrait.webp"],
-            ["atlas", "jaw.webp"],
-            ["eyelid", "lid.jpg"],
+            ["face", face],
+            ["atlas", jaw],
+            ["eyelid", "/mesh/lid.jpg"],
         ].map(async ([name, file]) => {
             const image = new Image();
-            image.src = "/mesh/" + file;
+            image.src = file;
             await image.decode();
 
             return { name, image };
         }),
     );
+}
+
+function isNearViewport(portrait: HTMLElement): boolean {
+    const box = portrait.getBoundingClientRect();
+
+    return box.bottom >= -160 && box.top <= window.innerHeight + 160;
+}
+
+function waitUntilVisible(portrait: HTMLElement): Promise<void> {
+    if (!("IntersectionObserver" in window)) {
+        if (isNearViewport(portrait)) return Promise.resolve();
+
+        return new Promise((resolve) => {
+            const checkVisibility = () => {
+                if (!isNearViewport(portrait)) return;
+                window.removeEventListener("scroll", checkVisibility);
+                window.removeEventListener("resize", checkVisibility);
+                resolve();
+            };
+
+            window.addEventListener("scroll", checkVisibility, { passive: true });
+            window.addEventListener("resize", checkVisibility, { passive: true });
+        });
+    }
+
+    return new Promise((resolve) => {
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                if (!entry?.isIntersecting) return;
+                observer.disconnect();
+                resolve();
+            },
+            { rootMargin: "160px" },
+        );
+
+        observer.observe(portrait);
+    });
+}
+
+async function waitForMotion(motion: MediaQueryList): Promise<void> {
+    while (motion.matches) {
+        await new Promise<void>((resolve) => {
+            motion.addEventListener("change", () => resolve(), { once: true });
+        });
+    }
+}
+
+async function waitForCriticalImage(portrait: HTMLElement): Promise<void> {
+    const isNarrow = matchMedia("(max-width: 48rem)").matches;
+
+    const image = isNarrow
+        ? document.querySelector<HTMLImageElement>(".sample .catalogue img[fetchpriority='high']")
+        : portrait.querySelector<HTMLImageElement>(".head");
+
+    if (image) await image.decode().catch(() => undefined);
+}
+
+async function waitUntilReady(portrait: HTMLElement, motion: MediaQueryList): Promise<void> {
+    while (true) {
+        await waitForMotion(motion);
+
+        if (!isNearViewport(portrait)) await waitUntilVisible(portrait);
+
+        await waitForCriticalImage(portrait);
+
+        if (!motion.matches && isNearViewport(portrait)) return;
+    }
 }
 
 async function loadMesh() {
@@ -153,13 +228,7 @@ export async function animatePortrait(portrait: HTMLElement): Promise<void> {
 
     if (!canvas || !head || !cutout || !dot || !disc) return;
 
-    if (motion.matches) {
-        motion.addEventListener("change", () => animatePortrait(portrait).catch(console.error), {
-            once: true,
-        });
-
-        return;
-    }
+    await waitUntilReady(portrait, motion);
 
     const gl = canvas.getContext("webgl", { preserveDrawingBuffer: true });
     const program = gl?.createProgram();
@@ -185,8 +254,10 @@ export async function animatePortrait(portrait: HTMLElement): Promise<void> {
 
     const [{ vertices, indices, projections }, textures] = await Promise.all([
         loadMesh(),
-        loadTextures(),
+        loadTextures(portrait),
     ]);
+
+    await waitUntilReady(portrait, motion);
 
     gl.enable(gl.DEPTH_TEST);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
@@ -231,10 +302,6 @@ export async function animatePortrait(portrait: HTMLElement): Promise<void> {
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
     }
 
-    canvas.addEventListener("webglcontextlost", () => {
-        head.hidden = false;
-        cutout.setAttribute("points", outline);
-    });
     let releaseTimer = 0;
 
     let gx = 0,
@@ -247,9 +314,23 @@ export async function animatePortrait(portrait: HTMLElement): Promise<void> {
         last = 0,
         click = -1000;
 
-    const draw = (now: number) => {
-        if (gl.isContextLost()) return;
+    const showStill = () => {
+        head.hidden = false;
+        canvas.hidden = true;
+        cutout.setAttribute("points", outline);
 
+        for (const ring of rings) ring.setAttribute("transform", "rotate(-22 338 305)");
+        dot.setAttribute("cx", "19.3");
+        dot.setAttribute("cy", "346.4");
+        disc.removeAttribute("transform");
+    };
+
+    canvas.addEventListener("webglcontextlost", showStill);
+
+    const draw = (now: number) => {
+        if (motion.matches || gl.isContextLost()) return;
+
+        canvas.hidden = false;
         head.hidden = true;
         const k = 1 - Math.exp(-Math.min(40, now - last) / (tx === 0 && ty === 0 ? 295 : 175));
         last = now;
@@ -290,9 +371,23 @@ export async function animatePortrait(portrait: HTMLElement): Promise<void> {
                 : 0;
     };
 
-    const wake = () => {
-        if (!frame) frame = requestAnimationFrame(draw);
+    const wake = (allowOutsideViewport = false) => {
+        if (!motion.matches && (allowOutsideViewport || isNearViewport(portrait)) && !frame) {
+            frame = requestAnimationFrame(draw);
+        }
     };
+
+    const triggerWink = () => {
+        if (motion.matches) return;
+        click = performance.now();
+        wake();
+    };
+
+    portrait.dataset.ready = "true";
+    portrait.addEventListener("click", triggerWink);
+
+    if (portrait.dataset.queuedWink === "true") triggerWink();
+    delete portrait.dataset.queuedWink;
 
     const reset = () => {
         window.clearTimeout(releaseTimer);
@@ -319,18 +414,20 @@ export async function animatePortrait(portrait: HTMLElement): Promise<void> {
     document.documentElement.addEventListener("pointerleave", (event) => {
         if (event.pointerType !== "touch") reset();
     });
-    portrait.addEventListener("click", () => {
-        if (motion.matches) return;
-        click = performance.now();
-        wake();
-    });
-    motion.addEventListener("change", () => {
+    motion.addEventListener("change", (event) => {
         window.clearTimeout(releaseTimer);
         cancelAnimationFrame(frame);
         frame = 0;
         gx = gy = x = y = tx = ty = 0;
         click = -1000;
-        draw(performance.now());
+
+        if (event.matches) {
+            showStill();
+
+            return;
+        }
+
+        wake(true);
     });
     wake();
 }
